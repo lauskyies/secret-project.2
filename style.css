@@ -30,15 +30,38 @@ body {
 
 button { font: inherit; cursor: pointer; }
 
+/* TRANSISI FADE IN / FADE OUT ANTARHALAMAN */
 .screen {
   min-height: 100vh;
   padding: 26px 16px;
   display: flex;
   align-items: center;
   justify-content: center;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.screen.active-screen {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.screen.fade-out {
+  opacity: 0;
+  transform: translateY(-8px);
 }
 
 .hidden { display: none !important; }
+
+.fade-panel {
+  animation: softFadeIn 0.35s ease;
+}
+
+@keyframes softFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
 /* BINGKAI JENDELA RETRO */
 .window-card, .site-header {
@@ -48,7 +71,6 @@ button { font: inherit; cursor: pointer; }
   border-radius: 22px;
   box-shadow: var(--shadow-retro), 0 16px 36px rgba(35, 59, 39, 0.1);
   overflow: hidden;
-  animation: fadeUp 0.35s ease;
 }
 
 .window-bar {
@@ -74,13 +96,8 @@ button { font: inherit; cursor: pointer; }
 .d2 { background: #cbe896; }
 .d3 { background: #5da656; }
 
-.card-body { padding: clamp(24px, 5vw, 42px); }
+.card-body { padding: clamp(22px, 5vw, 40px); }
 .center { text-align: center; }
-
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
 
 .tiny-flower {
   display: inline-flex;
@@ -177,43 +194,37 @@ h1 span { color: var(--leaf); font-style: italic; }
   animation: sway 2.5s ease-in-out infinite;
 }
 
-.sad-photo {
-  max-width: 170px;
-  border-radius: 16px;
-  border: 2px solid var(--border);
-  margin: 0 auto 14px;
-  display: block;
-}
-
-/* HALAMAN UTAMA (GIFT HOME) */
+/* HALAMAN UTAMA (5 KARTU FULL ICON SAMA BESAR) */
 #giftHome {
   align-items: flex-start;
-  padding-top: 34px;
+  padding-top: 30px;
 }
 
 .home-wrap {
-  width: min(100%, 920px);
+  width: min(100%, 720px);
   margin: 0 auto;
 }
 
 .site-header {
   width: 100%;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
 }
 
 .header-body {
-  padding: 28px 20px;
+  padding: 26px 20px;
   text-align: center;
 }
 
 .gift-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  gap: 16px;
 }
 
 .gift-card {
-  text-align: left;
+  display: flex;
+  flex-direction: column;
+  height: 175px;
   background: var(--paper);
   border: 2.5px solid var(--border);
   border-radius: 20px;
@@ -223,15 +234,16 @@ h1 span { color: var(--leaf); font-style: italic; }
 }
 
 .gift-card:hover {
-  transform: translateY(-5px) rotate(-0.5deg);
-  background: #f5fbf3;
+  transform: translateY(-5px) scale(1.02);
+  background: #f3faf1;
 }
 
-.gift-card:nth-child(even):hover {
-  transform: translateY(-5px) rotate(0.5deg);
+.gift-card:active {
+  transform: scale(0.98);
 }
 
 .mini-bar {
+  width: 100%;
   background: #d6edd2;
   border-bottom: 2px solid var(--border);
   padding: 7px 14px;
@@ -250,42 +262,27 @@ h1 span { color: var(--leaf); font-style: italic; }
   background: var(--paper);
   color: var(--leaf-dark);
   border: 1.5px solid var(--border);
-  padding: 2px 9px;
+  padding: 1px 9px;
   border-radius: 999px;
 }
 
-.card-inner { padding: 22px; }
-
-.card-icon {
-  display: inline-flex;
+.card-inner.icon-only {
+  flex: 1;
+  width: 100%;
+  display: flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  background: #e1f1de;
-  border: 1.5px solid rgba(58, 102, 53, 0.35);
-  font-size: 26px;
-  margin-bottom: 12px;
+  background: radial-gradient(circle, #f6fbf4 25%, #ebf6e8 100%);
 }
 
-.gift-card h2 { font-size: 22px; margin-bottom: 6px; }
-.gift-card p { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
-
-.card-link {
-  display: inline-block;
-  margin-top: 14px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: var(--leaf);
-  color: #fff;
-  font-family: 'Fredoka', sans-serif;
-  font-size: 12px;
+.big-emoji {
+  font-size: clamp(50px, 11vw, 64px);
+  filter: drop-shadow(0 6px 10px rgba(35, 59, 39, 0.14));
+  transition: transform 0.25s ease;
 }
 
-.game-card {
-  grid-column: 1 / -1;
-  background: linear-gradient(135deg, #f3faef, #e4f3e0);
+.gift-card:hover .big-emoji {
+  transform: scale(1.14) rotate(-6deg);
 }
 
 footer {
@@ -293,13 +290,13 @@ footer {
   color: var(--leaf);
   font-weight: 600;
   font-size: 12px;
-  padding: 30px 0 12px;
+  padding: 28px 0 12px;
 }
 
 /* FEATURE SCREEN */
 #featureScreen {
   align-items: flex-start;
-  padding-top: 32px;
+  padding-top: 28px;
 }
 
 .back-button {
@@ -311,21 +308,23 @@ footer {
   font-family: 'Fredoka', sans-serif;
   font-size: 13px;
   box-shadow: 3px 3px 0 var(--border);
-  margin-bottom: 22px;
+  margin-bottom: 20px;
 }
 
 .feature-title {
   text-align: center;
-  font-size: clamp(28px, 5vw, 40px);
+  font-size: clamp(26px, 5vw, 38px);
   margin-bottom: 8px;
 }
 
 .feature-subtitle {
   text-align: center;
   color: var(--muted);
-  margin-bottom: 22px;
+  margin-bottom: 20px;
+  font-size: 14.5px;
 }
 
+/* 1. LOVE LETTER */
 .letter-paper {
   background: #fffef7;
   border: 2px dashed var(--leaf);
@@ -336,50 +335,106 @@ footer {
   box-shadow: inset 0 0 0 6px #edf7ea;
 }
 
-.flower-stage {
-  background: linear-gradient(180deg, #eff8ec, #e2f1de);
+/* 2. ANIMATED LILY GARDEN */
+.garden-box {
+  background: linear-gradient(180deg, #eff8ec 0%, #dcf0d7 100%);
   border: 2px solid var(--border);
-  border-radius: 20px;
-  padding: 22px 16px;
+  border-radius: 22px;
+  padding: 16px;
   text-align: center;
 }
 
-.flower-image {
+#lilyCanvas {
+  width: 100%;
+  max-width: 440px;
+  height: 310px;
   display: block;
-  width: min(100%, 330px);
-  margin: 0 auto 12px;
-  padding: 12px;
-  background: #fff;
-  border: 2px solid var(--leaf-pastel);
-  border-radius: 18px;
+  margin: 0 auto;
+  border-radius: 16px;
+  background: radial-gradient(circle at 50% 25%, #ffffff 0%, #eaf6e7 75%, #d6ebd1 100%);
+  border: 1.5px solid rgba(58, 102, 53, 0.25);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* 3. ATTRACTIVE 100 REASONS */
+.progress-wrap {
+  width: 100%;
+  height: 10px;
+  background: #dfeedc;
+  border-radius: 999px;
+  border: 1.5px solid rgba(58, 102, 53, 0.3);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--leaf-bright), var(--leaf));
+  border-radius: 999px;
+  transition: width 0.3s ease;
 }
 
 .reason-card {
-  background: linear-gradient(180deg, #eff8ec, #e2f1de);
-  border: 2px solid var(--border);
-  box-shadow: 4px 4px 0 rgba(58, 102, 53, 0.2);
-  padding: 26px 20px;
-  border-radius: 20px;
+  position: relative;
+  background: linear-gradient(160deg, #f6fbf4, #e1f1dd);
+  border: 2.5px solid var(--border);
+  box-shadow: 5px 5px 0 rgba(58, 102, 53, 0.22);
+  padding: 30px 22px 26px;
+  border-radius: 22px;
   text-align: center;
   margin-bottom: 18px;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.reason-card.switching {
+  opacity: 0.25;
+  transform: scale(0.97);
+}
+
+.reason-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
 }
 
 .reason-count {
-  display: inline-block;
   background: var(--leaf);
   color: #fff;
-  padding: 4px 12px;
+  padding: 4px 13px;
   border-radius: 999px;
   font-family: 'Fredoka', sans-serif;
   font-size: 11px;
   letter-spacing: 0.1em;
-  margin-bottom: 12px;
+}
+
+.fav-btn {
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 13px;
+  color: var(--leaf-dark);
+  transition: transform 0.15s ease;
+}
+
+.fav-btn.loved {
+  background: #ffe3ec;
+  border-color: #d6457d;
+  color: #c92a67;
+  transform: scale(1.08);
 }
 
 .reason-text {
   font-family: 'Playfair Display', Georgia, serif;
-  font-size: clamp(20px, 4vw, 25px);
-  line-height: 1.5;
+  font-size: clamp(20px, 4.3vw, 26px);
+  line-height: 1.55;
+  color: var(--leaf-dark);
+  min-height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .reason-controls {
@@ -397,6 +452,7 @@ footer {
   color: #fff;
   padding: 10px 18px;
   box-shadow: 3px 3px 0 var(--border);
+  transition: transform 0.15s ease;
 }
 
 .small-button.alt {
@@ -404,9 +460,10 @@ footer {
   color: var(--leaf-dark);
 }
 
+.small-button:hover:not(:disabled) { transform: translate(-1px, -1px); }
 .small-button:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
 
-/* MUSIC PLAYER */
+/* 4. MUSIC PLAYER */
 .music-box {
   text-align: center;
   background: linear-gradient(180deg, #eff8ec, #e1f0dd);
@@ -443,20 +500,59 @@ footer {
 
 .music-box audio { width: 100%; margin-top: 16px; accent-color: var(--leaf); }
 
-/* MINI GAME */
+/* 5. MINI GAMES (2 GAMES) */
+.game-tabs {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 13px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+  background: #eaf5e6;
+  color: var(--leaf-dark);
+}
+
+.tab-btn.active {
+  background: var(--leaf);
+  color: #fff;
+  box-shadow: 3px 3px 0 var(--border);
+}
+
 .game-area {
   background: #eff8ec;
   border: 2px solid var(--border);
   border-radius: 20px;
-  padding: 20px;
+  padding: 18px;
   text-align: center;
 }
 
+/* Game 1: Love Shooter Canvas */
+#shooterCanvas {
+  width: 100%;
+  max-width: 420px;
+  height: 330px;
+  display: block;
+  margin: 10px auto;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #f7fcf5 0%, #e1f1dd 100%);
+  border: 2px solid var(--border);
+  touch-action: none;
+  cursor: crosshair;
+}
+
+/* Game 2: Collect Charms */
 .heart-field {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin: 18px 0;
+  gap: 10px;
+  margin: 16px 0;
 }
 
 .heart {
@@ -464,7 +560,7 @@ footer {
   border-radius: 16px;
   background: #fff;
   color: var(--leaf);
-  padding: 18px 8px;
+  padding: 16px 8px;
   font-size: 26px;
   box-shadow: 3px 3px 0 rgba(58, 102, 53, 0.25);
   transition: transform 0.15s ease, background-color 0.2s ease;
@@ -492,8 +588,7 @@ footer {
 @keyframes floatUp { to { transform: translateY(-110vh) rotate(25deg); opacity: 0; } }
 @keyframes sway { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
 
-@media (max-width: 600px) {
-  .gift-grid { grid-template-columns: 1fr; }
-  .game-card { grid-column: auto; }
+@media (max-width: 420px) {
+  .gift-card { height: 155px; }
   .heart-field { grid-template-columns: repeat(2, 1fr); }
 }
