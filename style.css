@@ -1,12 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fredoka:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
-
 :root {
   --bg-leaf: #e3f2df;
   --grid-line: rgba(88, 145, 81, 0.16);
   --paper: #fcfef9;
   --paper-soft: #f0f8ed;
   --leaf: #4a8243;
-  --leaf-bright: #62a359;
+  --leaf-bright: #4f8f47;
   --leaf-dark: #233b27;
   --leaf-pastel: #cbe3c5;
   --muted: #5d7860;
@@ -18,6 +16,7 @@
 
 body {
   min-height: 100vh;
+  min-height: 100dvh;
   color: var(--leaf-dark);
   font-family: 'DM Sans', sans-serif;
   background-color: var(--bg-leaf);
@@ -33,6 +32,7 @@ button { font: inherit; cursor: pointer; }
 /* TRANSISI FADE IN / FADE OUT ANTARHALAMAN */
 .screen {
   min-height: 100vh;
+  min-height: 100dvh;
   padding: 26px 16px;
   display: flex;
   align-items: center;
@@ -124,7 +124,7 @@ button { font: inherit; cursor: pointer; }
   letter-spacing: 0.14em;
   font-size: 11px;
   font-weight: 700;
-  color: var(--leaf);
+  color: var(--leaf-dark);
   margin-bottom: 10px;
 }
 
@@ -166,11 +166,10 @@ h1 span { color: var(--leaf); font-style: italic; }
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-.btn:hover { transform: translate(-2px, -2px); }
 .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--border) !important; }
 
 .primary {
-  background: linear-gradient(135deg, var(--leaf-bright), var(--leaf));
+  background: linear-gradient(135deg, var(--leaf-bright), #3b7335);
   color: #fff;
   box-shadow: 4px 4px 0 var(--border);
 }
@@ -183,7 +182,8 @@ h1 span { color: var(--leaf); font-style: italic; }
 
 .small-note {
   font-size: 12px;
-  color: var(--muted);
+  color: var(--leaf-dark);
+  opacity: 0.85;
   margin-top: 24px;
 }
 
@@ -233,9 +233,10 @@ h1 span { color: var(--leaf); font-style: italic; }
   transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
-.gift-card:hover {
-  transform: translateY(-5px) scale(1.02);
-  background: #f3faf1;
+.gift-card:last-child {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(100%, 340px);
 }
 
 .gift-card:active {
@@ -250,9 +251,9 @@ h1 span { color: var(--leaf); font-style: italic; }
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 2px;
-  color: var(--leaf);
+  color: var(--leaf-dark);
 }
 
 .badge {
@@ -281,15 +282,11 @@ h1 span { color: var(--leaf); font-style: italic; }
   transition: transform 0.25s ease;
 }
 
-.gift-card:hover .big-emoji {
-  transform: scale(1.14) rotate(-6deg);
-}
-
 footer {
   text-align: center;
-  color: var(--leaf);
-  font-weight: 600;
-  font-size: 12px;
+  color: var(--leaf-dark);
+  font-weight: 700;
+  font-size: 13px;
   padding: 28px 0 12px;
 }
 
@@ -330,7 +327,10 @@ footer {
   border: 2px dashed var(--leaf);
   border-radius: 18px;
   padding: 24px;
-  line-height: 1.9;
+  font-family: 'Caveat', 'Kalam', cursive;
+  font-size: clamp(22px, 5vw, 27px);
+  line-height: 1.55;
+  color: var(--leaf-dark);
   white-space: pre-line;
   box-shadow: inset 0 0 0 6px #edf7ea;
 }
@@ -460,7 +460,6 @@ footer {
   color: var(--leaf-dark);
 }
 
-.small-button:hover:not(:disabled) { transform: translate(-1px, -1px); }
 .small-button:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
 
 /* 4. MUSIC PLAYER */
@@ -500,31 +499,7 @@ footer {
 
 .music-box audio { width: 100%; margin-top: 16px; accent-color: var(--leaf); }
 
-/* 5. MINI GAMES (2 GAMES) */
-.game-tabs {
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-  margin-bottom: 16px;
-  flex-wrap: wrap;
-}
-
-.tab-btn {
-  font-family: 'Fredoka', sans-serif;
-  font-size: 13px;
-  padding: 8px 16px;
-  border-radius: 999px;
-  border: 2px solid var(--border);
-  background: #eaf5e6;
-  color: var(--leaf-dark);
-}
-
-.tab-btn.active {
-  background: var(--leaf);
-  color: #fff;
-  box-shadow: 3px 3px 0 var(--border);
-}
-
+/* 5. MINI GAMES */
 .game-area {
   background: #eff8ec;
   border: 2px solid var(--border);
@@ -533,7 +508,6 @@ footer {
   text-align: center;
 }
 
-/* Game 1: Love Shooter Canvas */
 #shooterCanvas {
   width: 100%;
   max-width: 420px;
@@ -547,28 +521,6 @@ footer {
   cursor: crosshair;
 }
 
-/* Game 2: Collect Charms */
-.heart-field {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-  margin: 16px 0;
-}
-
-.heart {
-  border: 2px solid var(--border);
-  border-radius: 16px;
-  background: #fff;
-  color: var(--leaf);
-  padding: 16px 8px;
-  font-size: 26px;
-  box-shadow: 3px 3px 0 rgba(58, 102, 53, 0.25);
-  transition: transform 0.15s ease, background-color 0.2s ease;
-}
-
-.heart:hover:not(.found) { transform: scale(1.06); background: #e5f4e2; }
-.heart.found { background: #cbe3c5; color: var(--leaf-dark); box-shadow: none; }
-
 /* FLOATING LEAVES & HEARTS */
 .floating-hearts {
   position: fixed;
@@ -581,14 +533,56 @@ footer {
 .float-heart {
   position: absolute;
   bottom: -40px;
-  color: rgba(74, 130, 67, 0.35);
+  opacity: 0.35;
   animation: floatUp linear forwards;
 }
 
-@keyframes floatUp { to { transform: translateY(-110vh) rotate(25deg); opacity: 0; } }
-@keyframes sway { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+
+@media (hover: hover) {
+  .btn:hover { transform: translate(-2px, -2px); }
+  .gift-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    background: #f3faf1;
+  }
+  .gift-card:hover .big-emoji {
+    transform: scale(1.14) rotate(-6deg);
+  }
+  .small-button:hover:not(:disabled) { transform: translate(-1px, -1px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen,
+  .fade-panel,
+  .btn,
+  .gift-card,
+  .big-emoji,
+  .small-button,
+  .reason-card,
+  .progress-fill {
+    transition-duration: 0.05s !important;
+    animation-duration: 0.05s !important;
+  }
+  .tiny-flower,
+  .sad-sticker,
+  .vinyl-disc.spinning {
+    animation: none !important;
+  }
+  .float-heart {
+    animation-duration: 2.5s !important;
+  }
+}
 
 @media (max-width: 420px) {
   .gift-card { height: 155px; }
-  .heart-field { grid-template-columns: repeat(2, 1fr); }
 }
