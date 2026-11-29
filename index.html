@@ -8,28 +8,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&family=Fredoka:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
-  <style>
-    .cat-media-slot:empty {
-      display: none !important;
-      border: 0 !important;
-      margin: 0 !important;
-      padding: 0 !important;
-    }
-    .cat-media-slot {
-      max-width: 170px;
-      margin: 0 auto 14px;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 2px solid var(--border);
-      background: var(--paper-soft);
-    }
-    .cat-media-slot img,
-    .cat-media-slot video {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-  </style>
 </head>
 <body>
   <div class="floating-hearts" aria-hidden="true"></div>
@@ -48,6 +26,7 @@
       </div>
       <div class="card-body">
         <div id="welcomeCatMedia" class="cat-media-slot"></div>
+        <div class="happy-cat-box" id="welcomeHappyCat" aria-hidden="true">😸</div>
         <h1 class="hero-title">Hello, sweetheart!</h1>
         <p class="copy-text">There's a little gift from me. Do you want to see your gift?</p>
         <div class="button-row">
