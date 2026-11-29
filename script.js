@@ -217,38 +217,43 @@ const reasonsClosingNote = `and if you ever ask me why i love you, i don’t thi
 i love you, naly. always in more ways than you know🤍`;
 
 // ==========================================
-// 3. 5 LAGU SPOTIFY EMBED (NOTE ALL LOWERCASE)
+// 3. 5 TOP SONGS THAT REMIND ME OF YOU
 // ==========================================
 const spotifySongs = [
   {
     rank: 1,
     isTopOne: true,
+    label: "1. My Dear — Jeff Bernat",
     trackId: "36m8Yzjrp6tKWltuf2PM1X",
-    note: "lagu nomor satu yang selalu bikin kepikiran kamu setiap saat"
+    note: "because somehow, every time this song plays, my mind always finds its way back to you. you’re the person behind the sweetest thoughts in my head."
   },
   {
     rank: 2,
     isTopOne: false,
+    label: "2. Soft Spot — keshi",
     trackId: "2aL4lMGhWdPpyPL6COPou7",
-    note: "vibe-nya hangat banget, persis kayak cara kamu bikin aku tenang"
+    note: "because you are my soft spot, my safe place, and the person who makes me feel like i can put my guard down. there’s something about you that makes everything feel a little less heavy."
   },
   {
     rank: 3,
     isTopOne: false,
+    label: "3. About You — The 1975",
     trackId: "3hEfpBHxgieRLz4t3kLNEg",
-    note: "sering kepikiran kamu pas dengerin bagian reff-nya"
+    note: "if you were ever a song, i think you’d be this one. i don’t know how to explain it, but somehow, everything about this song reminds me of the way i see you."
   },
   {
     rank: 4,
     isTopOne: false,
+    label: "4. Light — wave to earth",
     trackId: "4jW4IURFIhRDqUwpMgjOAf",
-    note: "pas banget diputer pas lagi kangen berat sama kamu"
+    note: "because you bring a kind of light into my life that i didn’t even know i needed. you make ordinary days feel a little brighter just by being in them."
   },
   {
     rank: 5,
     isTopOne: false,
+    label: "5. Tip Toe — HYBS",
     trackId: "0MJ5wKsPEeihONNfugHGy7",
-    note: "penutup manis yang selalu bikin hati adem sebelum tidur"
+    note: "because this song makes me think of all the little moments i’d love to share with you. nothing too grand, just you and me, enjoying the simplest things together."
   }
 ];
 
@@ -276,7 +281,6 @@ function saveProgressToStorage() {
 const initialProgress = loadSavedProgress();
 let reasonIndex = 0;
 let lovedReasons = initialProgress.loved;
-// Mulai dari 1 agar Level 1 harus diselesaikan dulu & Award belum tampil
 let unlockedStage = initialProgress.stage;
 let wsSessionRotated = false;
 let sfxEnabled = true;
@@ -692,7 +696,7 @@ function renderScrollLoveLetter() {
 }
 
 // ==========================================
-// 2. 5 LAGU SPOTIFY EMBED (TANPA DOWNLOAD)
+// 2. 5 TOP SONGS THAT REMIND ME OF YOU
 // ==========================================
 function renderTop5Songs() {
   const cardsHTML = spotifySongs.map(song => {
@@ -701,10 +705,8 @@ function renderTop5Songs() {
 
     return `
       <div style="background:${song.isTopOne ? "linear-gradient(160deg, #f5fbf3 0%, #e4f4e0 100%)" : "#ffffff"}; border:${song.isTopOne ? "2.5px solid #3a6635" : "1.5px solid #9cc795"}; border-radius:18px; padding:${song.isTopOne ? "16px" : "12px"}; margin-bottom:12px; text-align:left;">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
-          <span style="font-size:11px; font-weight:700; color:#ffffff; background:#3a6635; padding:3px 10px; border-radius:999px;">
-            ${song.isTopOne ? "★ TOP #1 FAVORITE" : `TRACK #${song.rank}`}
-          </span>
+        <div style="margin-bottom:8px; font-weight:700; font-size:13.5px; color:#233b27;">
+          ${escapeHTML(song.label)}
         </div>
         <iframe
           style="border-radius:12px; display:block;"
@@ -716,7 +718,7 @@ function renderTop5Songs() {
           allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
           loading="lazy">
         </iframe>
-        <p style="margin-top:8px; font-size:12.5px; color:#233b27; background:#f5fbf3; border:1px dashed #8fb78a; border-radius:10px; padding:7px 11px;">
+        <p style="margin-top:8px; font-size:12.5px; line-height:1.6; color:#233b27; background:#f5fbf3; border:1px dashed #8fb78a; border-radius:10px; padding:8px 11px;">
           ${escapeHTML(song.note)}
         </p>
       </div>
@@ -724,9 +726,8 @@ function renderTop5Songs() {
   }).join("");
 
   featureContent.innerHTML = `
-    <h1 class="feature-title" id="musicHeading" tabindex="-1">Top 5 songs for you 🎧</h1>
-    <p class="feature-subtitle">lima lagu dari spotify yang bisa langsung kamu play di sini</p>
-    <div style="max-width:440px; margin:0 auto;">
+    <h1 class="feature-title" id="musicHeading" tabindex="-1">5 Top Songs That Remind Me of You</h1>
+    <div style="max-width:440px; margin:14px auto 0;">
       ${cardsHTML}
     </div>
   `;
@@ -1528,7 +1529,7 @@ function renderReason(animate = true) {
 }
 
 // ==========================================
-// 3-STAGE LOVE QUEST (LOCKED UNTIL BEAT + NO AWARD UNTIL LV.3 DONE)
+// 3-STAGE LOVE QUEST
 // ==========================================
 function injectQuestStyles() {
   const existing = document.getElementById("loveQuestStyles");
@@ -1643,10 +1644,10 @@ function injectQuestStyles() {
     }
     .ws-grid {
       display: grid;
-      grid-template-columns: repeat(8, minmax(0, 1fr));
+      grid-template-columns: repeat(9, minmax(0, 1fr));
       grid-auto-rows: 1fr;
-      gap: 4px;
-      max-width: 330px;
+      gap: 3px;
+      max-width: 350px;
       width: 100%;
       margin: 0 auto;
       user-select: none;
@@ -1659,12 +1660,12 @@ function injectQuestStyles() {
     .ws-cell {
       aspect-ratio: 1 / 1;
       background: #ffffff;
-      border-radius: 7px;
+      border-radius: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 700;
-      font-size: 13.5px;
+      font-size: 12.5px;
       color: #233b27;
       cursor: pointer;
     }
@@ -1957,7 +1958,6 @@ function renderGameHub(stage) {
   clearRunningTimers();
   injectQuestStyles();
 
-  // Cegah loncat ke stage yang belum kebuka atau ke Award sebelum Level 3 beres
   const safeStage = stage <= unlockedStage && (stage <= 3 || unlockedStage >= 4) ? stage : 1;
 
   featureContent.innerHTML = `
@@ -2200,70 +2200,96 @@ function initLevel1Shooter() {
 }
 
 // ------------------------------------------
-// LEVEL 2: LOVE WORDS FOUND
+// LEVEL 2: LOVE WORDS FOUND (5 JENIS KALIMAT)
 // ------------------------------------------
 const WORD_SEARCH_SETS = [
   {
+    title: "You Make My Days Better",
+    words: ["BRIGHTER", "SPECIAL", "HAPPINESS", "CHERISH", "DAY"],
+    paragraphHTML: `
+      sayang, somehow you make my ordinary days feel <span class="ws-bold" data-word="BRIGHTER">BRIGHTER</span>. even the smallest things become <span class="ws-bold" data-word="SPECIAL">SPECIAL</span> when i get to share them with you. you bring so much <span class="ws-bold" data-word="HAPPINESS">HAPPINESS</span> into my life, and i hope you know how much i <span class="ws-bold" data-word="CHERISH">CHERISH</span> every little moment with you. you’re my favorite part of every <span class="ws-bold" data-word="DAY">DAY</span>, and one of the best things that ever happened to me.
+    `
+  },
+  {
+    title: "You’re My Safe Place",
+    words: ["COMFORT", "SHELTER", "PEACE", "ACCEPTED", "UNDERSTOOD", "SAFE"],
+    paragraphHTML: `
+      thank you for being my <span class="ws-bold" data-word="COMFORT">COMFORT</span>, my <span class="ws-bold" data-word="SHELTER">SHELTER</span>, and my little <span class="ws-bold" data-word="PEACE">PEACE</span> in the middle of everything. with you, i never feel like i have to pretend to be someone else. you make me feel <span class="ws-bold" data-word="ACCEPTED">ACCEPTED</span>, <span class="ws-bold" data-word="UNDERSTOOD">UNDERSTOOD</span>, and <span class="ws-bold" data-word="SAFE">SAFE</span>. i hope i can be that kind of place for you, too, my love.
+    `
+  },
+  {
+    title: "I Admire You",
+    words: ["AMAZING", "KINDNESS", "STRENGTH", "PROUD", "SUPPORT"],
+    paragraphHTML: `
+      i hope you never forget how <span class="ws-bold" data-word="AMAZING">AMAZING</span> you are, sayang. i admire your <span class="ws-bold" data-word="KINDNESS">KINDNESS</span>, your <span class="ws-bold" data-word="STRENGTH">STRENGTH</span>, and the way you keep working towards the things you dream of. i’m so <span class="ws-bold" data-word="PROUD">PROUD</span> of you, even for the little things you might overlook. i’ll always be here to <span class="ws-bold" data-word="SUPPORT">SUPPORT</span> you and cheer for every version of you.
+    `
+  },
+  {
+    title: "I Choose You, Always",
+    words: ["PERFECT", "UNDERSTAND", "GROWING", "LEARNING", "CHOOSING", "BEAUTIFUL"],
+    paragraphHTML: `
+      i don’t expect us to be <span class="ws-bold" data-word="PERFECT">PERFECT</span>, but i hope we always choose to <span class="ws-bold" data-word="UNDERSTAND">UNDERSTAND</span> each other. i want us to keep <span class="ws-bold" data-word="GROWING">GROWING</span>, keep <span class="ws-bold" data-word="LEARNING">LEARNING</span>, and keep finding our way through everything together. no matter how many things life brings our way, i want to keep <span class="ws-bold" data-word="CHOOSING">CHOOSING</span> you and building something <span class="ws-bold" data-word="BEAUTIFUL">BEAUTIFUL</span> with you.
+    `
+  },
+  {
+    title: "A Little Reminder of My Love",
     words: ["SPECIAL", "MEMORY", "COMFORT", "SMILE", "LUCKY", "ALWAYS"],
     paragraphHTML: `
-      sayang, every day with you feels a little more <span class="ws-bold" data-word="SPECIAL">SPECIAL</span>,
-      and every <span class="ws-bold" data-word="MEMORY">MEMORY</span> we make is something i want to keep forever.
-      thank you for always being my <span class="ws-bold" data-word="COMFORT">COMFORT</span> and my favorite reason to
-      <span class="ws-bold" data-word="SMILE">SMILE</span>. I feel so <span class="ws-bold" data-word="LUCKY">LUCKY</span>
-      to call you mine, <span class="ws-bold" data-word="ALWAYS">ALWAYS</span>. ♡
-    `,
-    grid: [
-      ["S", "P", "E", "C", "I", "A", "L", "M"],
-      ["X", "L", "U", "C", "K", "Y", "Z", "E"],
-      ["C", "O", "M", "F", "O", "R", "T", "M"],
-      ["S", "A", "L", "W", "A", "Y", "S", "O"],
-      ["M", "G", "R", "E", "E", "N", "H", "R"],
-      ["I", "S", "W", "E", "E", "T", "I", "Y"],
-      ["L", "O", "V", "E", "Y", "O", "U", "B"],
-      ["E", "H", "E", "A", "R", "T", "S", "Q"]
-    ]
-  },
-  {
-    words: ["FOREVER", "WARMTH", "REASON", "CLOSER", "HEART", "CHOSE"],
-    paragraphHTML: `
-      out of everyone, i am glad you <span class="ws-bold" data-word="CHOSE">CHOSE</span> me. even from afar,
-      you bring so much <span class="ws-bold" data-word="WARMTH">WARMTH</span> into my days and remain my favorite
-      <span class="ws-bold" data-word="REASON">REASON</span> to keep going. No matter the miles, my
-      <span class="ws-bold" data-word="HEART">HEART</span> feels <span class="ws-bold" data-word="CLOSER">CLOSER</span>
-      to you, today and <span class="ws-bold" data-word="FOREVER">FOREVER</span>. ♡
-    `,
-    grid: [
-      ["F", "O", "R", "E", "V", "E", "R", "H"],
-      ["C", "W", "A", "R", "M", "T", "H", "E"],
-      ["L", "R", "E", "A", "S", "O", "N", "A"],
-      ["O", "X", "Z", "Q", "W", "V", "B", "R"],
-      ["S", "K", "J", "G", "D", "P", "N", "T"],
-      ["E", "C", "H", "O", "S", "E", "M", "Y"],
-      ["R", "L", "O", "V", "E", "Y", "O", "U"],
-      ["G", "R", "E", "E", "N", "D", "A", "Y"]
-    ]
-  },
-  {
-    words: ["DISTANCE", "PROMISE", "LAUGH", "PROUD", "SAFE", "HOME"],
-    paragraphHTML: `
-      no <span class="ws-bold" data-word="DISTANCE">DISTANCE</span> can ever change how much i adore you.
-      you are my <span class="ws-bold" data-word="SAFE">SAFE</span> place, the one who makes me
-      <span class="ws-bold" data-word="LAUGH">LAUGH</span> endlessly, and the person i am most
-      <span class="ws-bold" data-word="PROUD">PROUD</span> of. i <span class="ws-bold" data-word="PROMISE">PROMISE</span>
-      to keep choosing you until we finally share the same <span class="ws-bold" data-word="HOME">HOME</span>. ♡
-    `,
-    grid: [
-      ["D", "I", "S", "T", "A", "N", "C", "E"],
-      ["P", "R", "O", "M", "I", "S", "E", "H"],
-      ["S", "L", "A", "U", "G", "H", "Z", "O"],
-      ["A", "X", "P", "R", "O", "U", "D", "M"],
-      ["F", "W", "Q", "K", "V", "B", "N", "E"],
-      ["E", "G", "R", "E", "E", "N", "H", "G"],
-      ["S", "W", "E", "E", "T", "I", "E", "L"],
-      ["L", "O", "V", "E", "Y", "O", "U", "R"]
-    ]
+      sayang, every day with you feels a little more <span class="ws-bold" data-word="SPECIAL">SPECIAL</span>, and every <span class="ws-bold" data-word="MEMORY">MEMORY</span> we make is something i want to keep forever. thank you for always being my <span class="ws-bold" data-word="COMFORT">COMFORT</span> and my favorite reason to <span class="ws-bold" data-word="SMILE">SMILE</span>. i feel so <span class="ws-bold" data-word="LUCKY">LUCKY</span> to call you mine. <span class="ws-bold" data-word="ALWAYS">ALWAYS</span>.
+    `
   }
 ];
+
+function buildWordSearchGrid(words, size = 9) {
+  const grid = Array.from({ length: size }, () => Array(size).fill(""));
+  const sorted = [...words].sort((a, b) => b.length - a.length);
+  const dirs = [
+    [0, 1],
+    [1, 0],
+    [1, 1],
+    [0, -1],
+    [-1, 0]
+  ];
+
+  for (const word of sorted) {
+    let placed = false;
+    for (let attempt = 0; attempt < 250 && !placed; attempt++) {
+      const [dr, dc] = dirs[Math.floor(Math.random() * dirs.length)];
+      const r0 = Math.floor(Math.random() * size);
+      const c0 = Math.floor(Math.random() * size);
+      const rEnd = r0 + dr * (word.length - 1);
+      const cEnd = c0 + dc * (word.length - 1);
+
+      if (rEnd < 0 || rEnd >= size || cEnd < 0 || cEnd >= size) continue;
+
+      let canPlace = true;
+      for (let i = 0; i < word.length; i++) {
+        const existing = grid[r0 + dr * i][c0 + dc * i];
+        if (existing !== "" && existing !== word[i]) {
+          canPlace = false;
+          break;
+        }
+      }
+
+      if (canPlace) {
+        for (let i = 0; i < word.length; i++) {
+          grid[r0 + dr * i][c0 + dc * i] = word[i];
+        }
+        placed = true;
+      }
+    }
+  }
+
+  const filler = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  for (let r = 0; r < size; r++) {
+    for (let c = 0; c < size; c++) {
+      if (!grid[r][c]) {
+        grid[r][c] = filler[Math.floor(Math.random() * filler.length)];
+      }
+    }
+  }
+  return grid;
+}
 
 function getActiveWordSearchSetIndex() {
   try {
@@ -2285,8 +2311,9 @@ function initLevel2WordSearch(forcedSetIdx = null) {
   const setIdx = forcedSetIdx !== null ? forcedSetIdx : getActiveWordSearchSetIndex();
   const currentSet = WORD_SEARCH_SETS[setIdx];
 
+  const GRID_SIZE = 9;
   const targetWords = currentSet.words;
-  const gridLetters = currentSet.grid;
+  const gridLetters = buildWordSearchGrid(targetWords, GRID_SIZE);
 
   const foundWords = new Set();
   const foundCells = new Set();
@@ -2296,13 +2323,16 @@ function initLevel2WordSearch(forcedSetIdx = null) {
 
   container.innerHTML = `
     <div class="game-area">
-      <div style="display:flex; justify-content:flex-start; align-items:center; margin-bottom:8px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
         <span style="font-weight:700; font-size:14px;">🔍 Love Words Found: <span id="wsCount">0</span> / ${targetWords.length}</span>
+        <span style="font-size:11.5px; font-weight:700; color:#3a6635; background:#eef8ec; border:1px solid #9cc795; padding:2px 10px; border-radius:999px;">
+          Set ${setIdx + 1} / ${WORD_SEARCH_SETS.length}: ${escapeHTML(currentSet.title)}
+        </span>
       </div>
       <div class="ws-letter-box">
         ${currentSet.paragraphHTML}
         <div style="margin-top:8px; font-size:11.5px; color:#5d7860; text-align:center;">
-          seret/usap huruf kotak di bawah ini secara mendatar atau menurun buat nemuin keywordnya, sayang!
+          seret/usap huruf kotak di bawah ini buat nemuin semua keywordnya, sayang!
         </div>
       </div>
       <div class="ws-grid" id="wsGrid"></div>
@@ -2312,8 +2342,8 @@ function initLevel2WordSearch(forcedSetIdx = null) {
 
   const gridEl = document.getElementById("wsGrid");
 
-  for (let r = 0; r < 8; r++) {
-    for (let c = 0; c < 8; c++) {
+  for (let r = 0; r < GRID_SIZE; r++) {
+    for (let c = 0; c < GRID_SIZE; c++) {
       const cell = document.createElement("div");
       cell.className = "ws-cell";
       cell.textContent = gridLetters[r][c];
