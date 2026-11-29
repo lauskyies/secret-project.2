@@ -586,3 +586,9 @@ footer {
 @media (max-width: 420px) {
   .gift-card { height: 155px; }
 }
+
+.letter-paper {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
