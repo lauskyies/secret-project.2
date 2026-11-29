@@ -8,6 +8,28 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&family=Fredoka:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
+  <style>
+    .cat-media-slot:empty {
+      display: none !important;
+      border: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    .cat-media-slot {
+      max-width: 170px;
+      margin: 0 auto 14px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      background: var(--paper-soft);
+    }
+    .cat-media-slot img,
+    .cat-media-slot video {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+  </style>
 </head>
 <body>
   <div class="floating-hearts" aria-hidden="true"></div>
@@ -25,11 +47,7 @@
         <span>×</span>
       </div>
       <div class="card-body">
-        <div id="welcomeCatMedia" class="cat-media-slot">
-          <!-- Taruh GIF / video loop kucing di sini, contoh:
-          <img src="cat-welcome.gif" alt="cute cat" />
-          -->
-        </div>
+        <div id="welcomeCatMedia" class="cat-media-slot"></div>
         <h1 class="hero-title">Hello, sweetheart!</h1>
         <p class="copy-text">There's a little gift from me. Do you want to see your gift?</p>
         <div class="button-row">
@@ -54,6 +72,8 @@
         <span>×</span>
       </div>
       <div class="card-body">
+        <div class="sad-sticker">🥺</div>
+        <div id="sadCatMedia" class="cat-media-slot"></div>
         <h1 class="hero-title"><strong>Oh nooo...</strong></h1>
         <p class="copy-text">i promise you’ll like it!<br>won’t you give it a little try?</p>
         <div class="button-row">
@@ -80,11 +100,7 @@
           <div style="text-align:left; margin-bottom:10px;">
             <button type="button" class="back-button" id="backToWelcomeBtn" style="margin-bottom:0;">← back to start</button>
           </div>
-          <div id="homeCatMedia" class="cat-media-slot">
-            <!-- Taruh GIF / video loop kucing di sini, contoh:
-            <img src="cat-home.gif" alt="cute cat" />
-            -->
-          </div>
+          <div id="homeCatMedia" class="cat-media-slot"></div>
           <h1>These are special for<br><span>my lovely girlfriend</span></h1>
           <p class="copy-text">Tap any card below to open your little surprises.</p>
         </div>
