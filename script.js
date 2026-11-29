@@ -2202,33 +2202,36 @@ function initLevel1Shooter() {
 // ------------------------------------------
 // LEVEL 2: LOVE WORDS FOUND (5 JENIS KALIMAT)
 // ------------------------------------------
+// ------------------------------------------
+// LEVEL 2: LOVE WORDS FOUND (5 JENIS KALIMAT)
+// ------------------------------------------
 const WORD_SEARCH_SETS = [
   {
     title: "You Make My Days Better",
     words: ["BRIGHTER", "SPECIAL", "HAPPINESS", "CHERISH", "DAY"],
     paragraphHTML: `
-      sayang, somehow you make my ordinary days feel <span class="ws-bold" data-word="BRIGHTER">BRIGHTER</span>. even the smallest things become <span class="ws-bold" data-word="SPECIAL">SPECIAL</span> when i get to share them with you. you bring so much <span class="ws-bold" data-word="HAPPINESS">HAPPINESS</span> into my life, and i hope you know how much i <span class="ws-bold" data-word="CHERISH">CHERISH</span> every little moment with you. you’re my favorite part of every <span class="ws-bold" data-word="DAY">DAY</span>, and one of the best things that ever happened to me.
+      sayang, somehow you make my ordinary days feel <span class="ws-bold" data-word="BRIGHTER">BRIGHTER</span>. even the smallest things become <span class="ws-bold" data-word="SPECIAL">SPECIAL</span> when i get to share them with you. you bring so much <span class="ws-bold" data-word="HAPPINESS">HAPPINESS</span> into my life, and i hope you know how much i <span class="ws-bold" data-word="CHERISH">CHERISH</span> every little moment with you. you’re my favorite part of every <span class="ws-bold" data-word="DAY">DAY</span>.
     `
   },
   {
     title: "You’re My Safe Place",
-    words: ["COMFORT", "SHELTER", "PEACE", "ACCEPTED", "UNDERSTOOD", "SAFE"],
+    words: ["COMFORT", "SHELTER", "PEACE", "ACCEPTED", "HEARD", "SAFE"],
     paragraphHTML: `
-      thank you for being my <span class="ws-bold" data-word="COMFORT">COMFORT</span>, my <span class="ws-bold" data-word="SHELTER">SHELTER</span>, and my little <span class="ws-bold" data-word="PEACE">PEACE</span> in the middle of everything. with you, i never feel like i have to pretend to be someone else. you make me feel <span class="ws-bold" data-word="ACCEPTED">ACCEPTED</span>, <span class="ws-bold" data-word="UNDERSTOOD">UNDERSTOOD</span>, and <span class="ws-bold" data-word="SAFE">SAFE</span>. i hope i can be that kind of place for you, too, my love.
+      thank you for being my <span class="ws-bold" data-word="COMFORT">COMFORT</span>, my <span class="ws-bold" data-word="SHELTER">SHELTER</span>, and my little <span class="ws-bold" data-word="PEACE">PEACE</span> in the middle of everything. with you, i never feel like i have to pretend to be someone else. you make me feel <span class="ws-bold" data-word="ACCEPTED">ACCEPTED</span>, <span class="ws-bold" data-word="HEARD">HEARD</span>, and <span class="ws-bold" data-word="SAFE">SAFE</span>. i hope i can be that kind of place for you, too, my love.
     `
   },
   {
     title: "I Admire You",
     words: ["AMAZING", "KINDNESS", "STRENGTH", "PROUD", "SUPPORT"],
     paragraphHTML: `
-      i hope you never forget how <span class="ws-bold" data-word="AMAZING">AMAZING</span> you are, sayang. i admire your <span class="ws-bold" data-word="KINDNESS">KINDNESS</span>, your <span class="ws-bold" data-word="STRENGTH">STRENGTH</span>, and the way you keep working towards the things you dream of. i’m so <span class="ws-bold" data-word="PROUD">PROUD</span> of you, even for the little things you might overlook. i’ll always be here to <span class="ws-bold" data-word="SUPPORT">SUPPORT</span> you and cheer for every version of you.
+      i hope you never forget how <span class="ws-bold" data-word="AMAZING">AMAZING</span> you are, sayang. i admire your <span class="ws-bold" data-word="KINDNESS">KINDNESS</span>, your <span class="ws-bold" data-word="STRENGTH">STRENGTH</span>, and the way you keep working towards your dreams. i’m so <span class="ws-bold" data-word="PROUD">PROUD</span> of you, even for the little things you might overlook. i’ll always be here to <span class="ws-bold" data-word="SUPPORT">SUPPORT</span> you and cheer for every version of you.
     `
   },
   {
     title: "I Choose You, Always",
-    words: ["PERFECT", "UNDERSTAND", "GROWING", "LEARNING", "CHOOSING", "BEAUTIFUL"],
+    words: ["PERFECT", "RESPECT", "GROWING", "LEARNING", "CHOOSING", "BEAUTIFUL"],
     paragraphHTML: `
-      i don’t expect us to be <span class="ws-bold" data-word="PERFECT">PERFECT</span>, but i hope we always choose to <span class="ws-bold" data-word="UNDERSTAND">UNDERSTAND</span> each other. i want us to keep <span class="ws-bold" data-word="GROWING">GROWING</span>, keep <span class="ws-bold" data-word="LEARNING">LEARNING</span>, and keep finding our way through everything together. no matter how many things life brings our way, i want to keep <span class="ws-bold" data-word="CHOOSING">CHOOSING</span> you and building something <span class="ws-bold" data-word="BEAUTIFUL">BEAUTIFUL</span> with you.
+      i don’t expect us to be <span class="ws-bold" data-word="PERFECT">PERFECT</span>, but i hope we always choose to <span class="ws-bold" data-word="RESPECT">RESPECT</span> and UNDERSTAND each other. i want us to keep <span class="ws-bold" data-word="GROWING">GROWING</span>, keep <span class="ws-bold" data-word="LEARNING">LEARNING</span>, and keep finding our way through everything together. no matter what life brings, i want to keep <span class="ws-bold" data-word="CHOOSING">CHOOSING</span> you and building something <span class="ws-bold" data-word="BEAUTIFUL">BEAUTIFUL</span> with you.
     `
   },
   {
@@ -2240,55 +2243,137 @@ const WORD_SEARCH_SETS = [
   }
 ];
 
-function buildWordSearchGrid(words, size = 9) {
-  const grid = Array.from({ length: size }, () => Array(size).fill(""));
-  const sorted = [...words].sort((a, b) => b.length - a.length);
+function buildWordSearchGrid(words, size = 10) {
+  const normalizedWords = Array.from(
+    new Set(
+      words
+        .map(w => String(w || "").trim().toUpperCase().replace(/[^A-Z]/g, ""))
+        .filter(Boolean)
+    )
+  );
+  const sorted = [...normalizedWords].sort((a, b) => b.length - a.length);
+
   const dirs = [
     [0, 1],
     [1, 0],
     [1, 1],
+    [-1, 1],
     [0, -1],
-    [-1, 0]
+    [-1, 0],
+    [-1, -1],
+    [1, -1]
   ];
 
-  for (const word of sorted) {
-    let placed = false;
-    for (let attempt = 0; attempt < 250 && !placed; attempt++) {
-      const [dr, dc] = dirs[Math.floor(Math.random() * dirs.length)];
-      const r0 = Math.floor(Math.random() * size);
-      const c0 = Math.floor(Math.random() * size);
-      const rEnd = r0 + dr * (word.length - 1);
-      const cEnd = c0 + dc * (word.length - 1);
+  const maxWordLen = sorted.reduce((max, w) => Math.max(max, w.length), 0);
+  const startSize = Math.max(size, maxWordLen);
 
-      if (rEnd < 0 || rEnd >= size || cEnd < 0 || cEnd >= size) continue;
+  function isWordPresent(grid, boardSize, word) {
+    for (let r0 = 0; r0 < boardSize; r0++) {
+      for (let c0 = 0; c0 < boardSize; c0++) {
+        for (const [dr, dc] of dirs) {
+          const rEnd = r0 + dr * (word.length - 1);
+          const cEnd = c0 + dc * (word.length - 1);
+          if (rEnd < 0 || rEnd >= boardSize || cEnd < 0 || cEnd >= boardSize) continue;
 
-      let canPlace = true;
-      for (let i = 0; i < word.length; i++) {
-        const existing = grid[r0 + dr * i][c0 + dc * i];
-        if (existing !== "" && existing !== word[i]) {
-          canPlace = false;
+          let matched = true;
+          for (let i = 0; i < word.length; i++) {
+            if (grid[r0 + dr * i][c0 + dc * i] !== word[i]) {
+              matched = false;
+              break;
+            }
+          }
+          if (matched) return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  for (let boardSize = startSize; boardSize <= 14; boardSize++) {
+    for (let attempt = 0; attempt < 50; attempt++) {
+      const grid = Array.from({ length: boardSize }, () => Array(boardSize).fill(""));
+      let allPlaced = true;
+
+      function canPlaceAt(word, r0, c0, dr, dc) {
+        const rEnd = r0 + dr * (word.length - 1);
+        const cEnd = c0 + dc * (word.length - 1);
+        if (rEnd < 0 || rEnd >= boardSize || cEnd < 0 || cEnd >= boardSize) return false;
+
+        for (let i = 0; i < word.length; i++) {
+          const r = r0 + dr * i;
+          const c = c0 + dc * i;
+          const existing = grid[r][c];
+          if (existing !== "" && existing !== word[i]) return false;
+        }
+        return true;
+      }
+
+      function putWordAt(word, r0, c0, dr, dc) {
+        for (let i = 0; i < word.length; i++) {
+          grid[r0 + dr * i][c0 + dc * i] = word[i];
+        }
+      }
+
+      for (const word of sorted) {
+        let placed = false;
+
+        for (let tries = 0; tries < 600 && !placed; tries++) {
+          const [dr, dc] = dirs[Math.floor(Math.random() * dirs.length)];
+          const r0 = Math.floor(Math.random() * boardSize);
+          const c0 = Math.floor(Math.random() * boardSize);
+          if (canPlaceAt(word, r0, c0, dr, dc)) {
+            putWordAt(word, r0, c0, dr, dc);
+            placed = true;
+          }
+        }
+
+        if (!placed) {
+          const candidateCoords = [];
+          for (let r0 = 0; r0 < boardSize; r0++) {
+            for (let c0 = 0; c0 < boardSize; c0++) {
+              candidateCoords.push([r0, c0]);
+            }
+          }
+          candidateCoords.sort(() => Math.random() - 0.5);
+
+          for (const [r0, c0] of candidateCoords) {
+            const shuffledDirs = [...dirs].sort(() => Math.random() - 0.5);
+            for (const [dr, dc] of shuffledDirs) {
+              if (canPlaceAt(word, r0, c0, dr, dc)) {
+                putWordAt(word, r0, c0, dr, dc);
+                placed = true;
+                break;
+              }
+            }
+            if (placed) break;
+          }
+        }
+
+        if (!placed) {
+          allPlaced = false;
           break;
         }
       }
 
-      if (canPlace) {
-        for (let i = 0; i < word.length; i++) {
-          grid[r0 + dr * i][c0 + dc * i] = word[i];
+      if (!allPlaced) continue;
+
+      const filler = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      for (let r = 0; r < boardSize; r++) {
+        for (let c = 0; c < boardSize; c++) {
+          if (!grid[r][c]) {
+            grid[r][c] = filler[Math.floor(Math.random() * filler.length)];
+          }
         }
-        placed = true;
+      }
+
+      const allVerified = normalizedWords.every(word => isWordPresent(grid, boardSize, word));
+      if (allVerified) {
+        return grid;
       }
     }
   }
 
-  const filler = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-  for (let r = 0; r < size; r++) {
-    for (let c = 0; c < size; c++) {
-      if (!grid[r][c]) {
-        grid[r][c] = filler[Math.floor(Math.random() * filler.length)];
-      }
-    }
-  }
-  return grid;
+  return Array.from({ length: startSize }, () => Array(startSize).fill("A"));
 }
 
 function getActiveWordSearchSetIndex() {
@@ -2311,9 +2396,10 @@ function initLevel2WordSearch(forcedSetIdx = null) {
   const setIdx = forcedSetIdx !== null ? forcedSetIdx : getActiveWordSearchSetIndex();
   const currentSet = WORD_SEARCH_SETS[setIdx];
 
-  const GRID_SIZE = 9;
-  const targetWords = currentSet.words;
-  const gridLetters = buildWordSearchGrid(targetWords, GRID_SIZE);
+  const DEFAULT_GRID_SIZE = 10;
+  const targetWords = currentSet.words.map(w => w.toUpperCase());
+  const gridLetters = buildWordSearchGrid(targetWords, DEFAULT_GRID_SIZE);
+  const gridSize = gridLetters.length;
 
   const foundWords = new Set();
   const foundCells = new Set();
@@ -2335,15 +2421,15 @@ function initLevel2WordSearch(forcedSetIdx = null) {
           seret/usap huruf kotak di bawah ini buat nemuin semua keywordnya, sayang!
         </div>
       </div>
-      <div class="ws-grid" id="wsGrid"></div>
+      <div class="ws-grid" id="wsGrid" style="grid-template-columns: repeat(${gridSize}, minmax(0, 1fr));"></div>
       <div id="wsWinBox" style="margin-top:12px;"></div>
     </div>
   `;
 
   const gridEl = document.getElementById("wsGrid");
 
-  for (let r = 0; r < GRID_SIZE; r++) {
-    for (let c = 0; c < GRID_SIZE; c++) {
+  for (let r = 0; r < gridSize; r++) {
+    for (let c = 0; c < gridSize; c++) {
       const cell = document.createElement("div");
       cell.className = "ws-cell";
       cell.textContent = gridLetters[r][c];
@@ -2443,7 +2529,6 @@ function initLevel2WordSearch(forcedSetIdx = null) {
   window.addEventListener("pointermove", onPointerMove);
   window.addEventListener("pointerup", onPointerUp);
 }
-
 // ------------------------------------------
 // LEVEL 3: MAZE
 // ------------------------------------------
