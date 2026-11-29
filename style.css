@@ -12,7 +12,11 @@
   --shadow-retro: 6px 6px 0px rgba(42, 79, 38, 0.24);
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
 body {
   min-height: 100vh;
@@ -27,7 +31,10 @@ body {
   overflow-x: hidden;
 }
 
-button { font: inherit; cursor: pointer; }
+button {
+  font: inherit;
+  cursor: pointer;
+}
 
 /* TRANSISI FADE IN / FADE OUT ANTARHALAMAN */
 .screen {
@@ -52,7 +59,9 @@ button { font: inherit; cursor: pointer; }
   transform: translateY(-8px);
 }
 
-.hidden { display: none !important; }
+.hidden {
+  display: none !important;
+}
 
 .fade-panel {
   animation: softFadeIn 0.35s ease;
@@ -64,7 +73,8 @@ button { font: inherit; cursor: pointer; }
 }
 
 /* BINGKAI JENDELA RETRO */
-.window-card, .site-header {
+.window-card,
+.site-header {
   width: min(100%, 680px);
   background: var(--paper);
   border: 2.5px solid var(--border);
@@ -85,33 +95,28 @@ button { font: inherit; cursor: pointer; }
   color: var(--leaf-dark);
 }
 
-.dots { display: flex; gap: 6px; }
+.dots {
+  display: flex;
+  gap: 6px;
+}
+
 .dot {
   width: 11px;
   height: 11px;
   border-radius: 50%;
   border: 1.5px solid rgba(35, 59, 39, 0.3);
 }
+
 .d1 { background: #8fd188; }
 .d2 { background: #cbe896; }
 .d3 { background: #5da656; }
 
-.card-body { padding: clamp(22px, 5vw, 40px); }
-.center { text-align: center; }
+.card-body {
+  padding: clamp(22px, 5vw, 40px);
+}
 
-.tiny-flower {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 66px;
-  height: 66px;
-  border-radius: 50%;
-  background: var(--paper-soft);
-  border: 2px dashed var(--leaf);
-  font-size: 34px;
-  color: var(--leaf);
-  margin-bottom: 12px;
-  animation: sway 3s ease-in-out infinite;
+.center {
+  text-align: center;
 }
 
 .eyebrow {
@@ -128,7 +133,8 @@ button { font: inherit; cursor: pointer; }
   margin-bottom: 10px;
 }
 
-h1, h2 {
+h1,
+h2 {
   font-family: 'Playfair Display', Georgia, serif;
   color: var(--leaf-dark);
 }
@@ -139,7 +145,10 @@ h1 {
   margin-bottom: 14px;
 }
 
-h1 span { color: var(--leaf); font-style: italic; }
+h1 span {
+  color: var(--leaf);
+  font-style: italic;
+}
 
 .copy-text {
   line-height: 1.75;
@@ -166,7 +175,10 @@ h1 span { color: var(--leaf); font-style: italic; }
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--border) !important; }
+.btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--border) !important;
+}
 
 .primary {
   background: linear-gradient(135deg, var(--leaf-bright), #3b7335);
@@ -187,11 +199,78 @@ h1 span { color: var(--leaf); font-style: italic; }
   margin-top: 24px;
 }
 
+/* KUCING HAPPY DI HALAMAN UTAMA */
+.cat-media-slot:empty {
+  display: none;
+}
+
+.cat-media-slot {
+  max-width: 170px;
+  margin: 0 auto 14px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 2px solid var(--border);
+  background: var(--paper-soft);
+  box-shadow: 0 6px 14px rgba(35, 59, 39, 0.12);
+}
+
+.cat-media-slot img,
+.cat-media-slot video {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.happy-cat-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 92px;
+  height: 92px;
+  margin: 0 auto 14px;
+  border-radius: 24px;
+  background: linear-gradient(160deg, #f6fbf4, #dcf0d7);
+  border: 2px solid var(--border);
+  box-shadow: 4px 4px 0 rgba(58, 102, 53, 0.22);
+  font-size: 52px;
+  animation: happyBounce 1.8s ease-in-out infinite;
+}
+
+@keyframes happyBounce {
+  0%, 100% { transform: translateY(0) rotate(-4deg) scale(1); }
+  50% { transform: translateY(-7px) rotate(4deg) scale(1.06); }
+}
+
+/* GIF / ELEMEN KUCING SEDIH DI HALAMAN "NO, THANKS" */
+.sad-cat-box {
+  max-width: 175px;
+  margin: 0 auto 14px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 2px solid var(--border);
+  background: var(--paper-soft);
+  padding: 8px;
+  box-shadow: 0 6px 14px rgba(35, 59, 39, 0.12);
+  animation: sadSigh 2.8s ease-in-out infinite;
+}
+
+.sad-cat-box img,
+.sad-cat-box video {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  display: block;
+}
+
 .sad-sticker {
-  font-size: 70px;
-  margin-bottom: 10px;
+  font-size: 64px;
   display: inline-block;
-  animation: sway 2.5s ease-in-out infinite;
+  line-height: 1.1;
+}
+
+@keyframes sadSigh {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(4px) rotate(2deg); }
 }
 
 /* HALAMAN UTAMA (5 KARTU FULL ICON SAMA BESAR) */
@@ -306,6 +385,12 @@ footer {
   font-size: 13px;
   box-shadow: 3px 3px 0 var(--border);
   margin-bottom: 20px;
+  transition: transform 0.15s ease;
+}
+
+.back-button:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--border);
 }
 
 .feature-title {
@@ -332,10 +417,13 @@ footer {
   line-height: 1.55;
   color: var(--leaf-dark);
   white-space: pre-line;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
   box-shadow: inset 0 0 0 6px #edf7ea;
 }
 
-/* 2. ANIMATED LILY GARDEN */
+/* 2. ANIMATED GARDEN */
 .garden-box {
   background: linear-gradient(180deg, #eff8ec 0%, #dcf0d7 100%);
   border: 2px solid var(--border);
@@ -346,12 +434,11 @@ footer {
 
 #lilyCanvas {
   width: 100%;
-  max-width: 440px;
-  height: 310px;
+  max-width: 350px;
+  aspect-ratio: 350 / 440;
   display: block;
   margin: 0 auto;
   border-radius: 16px;
-  background: radial-gradient(circle at 50% 25%, #ffffff 0%, #eaf6e7 75%, #d6ebd1 100%);
   border: 1.5px solid rgba(58, 102, 53, 0.25);
   cursor: pointer;
   touch-action: manipulation;
@@ -460,7 +547,11 @@ footer {
   color: var(--leaf-dark);
 }
 
-.small-button:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+.small-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
 
 /* 4. MUSIC PLAYER */
 .music-box {
@@ -484,7 +575,9 @@ footer {
   justify-content: center;
 }
 
-.vinyl-disc.spinning { animation: spinDisc 5s linear infinite; }
+.vinyl-disc.spinning {
+  animation: spinDisc 5s linear infinite;
+}
 
 .album-art {
   width: 70px;
@@ -495,9 +588,15 @@ footer {
   background: var(--leaf-pastel);
 }
 
-@keyframes spinDisc { 100% { transform: rotate(360deg); } }
+@keyframes spinDisc {
+  100% { transform: rotate(360deg); }
+}
 
-.music-box audio { width: 100%; margin-top: 16px; accent-color: var(--leaf); }
+.music-box audio {
+  width: 100%;
+  margin-top: 16px;
+  accent-color: var(--leaf);
+}
 
 /* 5. MINI GAMES */
 .game-area {
@@ -506,6 +605,11 @@ footer {
   border-radius: 20px;
   padding: 18px;
   text-align: center;
+}
+
+.stage-pill-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 #shooterCanvas {
@@ -544,13 +648,11 @@ footer {
   }
 }
 
-@keyframes sway {
-  0%, 100% { transform: rotate(-6deg); }
-  50% { transform: rotate(6deg); }
-}
-
 @media (hover: hover) {
-  .btn:hover { transform: translate(-2px, -2px); }
+  .btn:hover,
+  .back-button:hover {
+    transform: translate(-2px, -2px);
+  }
   .gift-card:hover {
     transform: translateY(-5px) scale(1.02);
     background: #f3faf1;
@@ -558,7 +660,9 @@ footer {
   .gift-card:hover .big-emoji {
     transform: scale(1.14) rotate(-6deg);
   }
-  .small-button:hover:not(:disabled) { transform: translate(-1px, -1px); }
+  .small-button:hover:not(:disabled) {
+    transform: translate(-1px, -1px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -573,8 +677,8 @@ footer {
     transition-duration: 0.05s !important;
     animation-duration: 0.05s !important;
   }
-  .tiny-flower,
-  .sad-sticker,
+  .happy-cat-box,
+  .sad-cat-box,
   .vinyl-disc.spinning {
     animation: none !important;
   }
@@ -584,11 +688,7 @@ footer {
 }
 
 @media (max-width: 420px) {
-  .gift-card { height: 155px; }
-}
-
-.letter-paper {
-  height: auto !important;
-  max-height: none !important;
-  overflow: visible !important;
+  .gift-card {
+    height: 155px;
+  }
 }
