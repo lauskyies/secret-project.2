@@ -78,36 +78,138 @@ const myName = "Ael";
 // ==========================================
 // 1. EDIT LOVE LETTER KAMU DI SINI
 // ==========================================
-const letter = `My lovely girlfriend,
+const letter = `My dearest Naly,
 
-Happy monthsary, sayangku. Makasih banyak ya udah selalu ada, sabar, dan bikin hari-hariku terasa jauh lebih hangat dan berarti meskipun kita lagi berjauhan.
+i don’t think i’ll ever get tired of telling you how grateful i am to have you in my life. thank you for coming into my world and bringing so many little things that somehow make everything feel a little warmer. sometimes i still find myself smiling over the smallest things you do, rereading your messages, or simply feeling happy knowing that somewhere in this world i have you.
 
-Aku bikin website kecil bernuansa hijau daun favoritmu ini khusus buat ngerayain momen kita. Semoga setiap bagian di dalamnya bisa bikin kamu senyum hari ini.
+sayang, i hope you know how much you mean to me. i love the way you care, the way you express your feelings, the way you try to understand me, and all those little things you probably don’t even realize i notice. i appreciate every effort you make, every reassurance you give, every little story you share, and every moment you choose to spend with me. i hope you never think that those things go unnoticed, because i cherish them more than you know.
 
-I love you so much, today and always. ♡
+i want you to know that you don’t have to be happy all the time around me. you don’t have to pretend that everything is okay when it isn’t, and you don’t have to figure out how to explain every feeling perfectly. i want to know you in all your versions, even the ones you’re not always comfortable showing. your happiness, your worries, your fears, your little achievements, and even your most ordinary days. i want to be someone you can share all of those things with.
 
-Yours,
-${myName}`;
+i know we’re still learning about each other, and there will always be things we haven’t discovered yet. but i genuinely want to keep learning. i want us to communicate, understand each other, and grow together. if something ever bothers you, please tell me. i would rather have an honest conversation than let either of us silently carry something that could have been talked about. i don’t expect us to be perfect, sayang. i just hope we can always find our way back to each other, with patience, honesty, and a willingness to understand.
+
+and please, never stop chasing the things you’ve always wanted. i hope you know that i’ll always be happy to see you grow, achieve your dreams, and become the person you’ve always wanted to be. i’ll be cheering for you through your little victories and your biggest milestones. i hope i can be one of the people who reminds you that you’re capable of so many beautiful things, especially on the days when you forget it yourself.
+
+if there’s one thing i wish for us, it’s to have more time to make memories together. more random conversations, more silly moments, more laughter, more stories about our days, and more little reasons to fall in love with each other. i want to experience the ordinary parts of life with you, too, because i think even the simplest things would feel special if i got to share them with you.
+
+thank you for being here, for choosing me, and for letting me be a part of your life. i’m happy that out of all the possibilities in this world, our paths somehow crossed. and if i could go back and meet you all over again, i’d still want to know you, fall for you, and choose you.
+
+i hope i can love you in ways that make you feel appreciated, understood, respected, and safe. i hope you never have to question whether you’re important to me, because you really are. there’s still so much i want to tell you, so many things i want to experience with you, and so many more reasons i’ll find to love you along the way.
+
+i love you more than these little words could ever explain, sayang. and i’ll keep finding new ways to remind you of that.
+
+Yours, with all my love,
+${Ael}`;
 
 // ==========================================
-// 2. EDIT 100 REASONS WHY I LOVE YOU DI SINI
+// 2. 100 REASONS WHY I LOVE YOU (LOWERCASE)
 // ==========================================
 const reasons = [
-  "I love the way you make ordinary days feel special.",
-  "Senyummu selalu berhasil bikin hariku yang berat jadi ringan.",
-  "I love how being with you feels like coming home.",
-  "Cara kamu cerita hal-hal kecil dengan penuh semangat.",
-  "I love your gentle and thoughtful way of caring.",
-  "Kamu selalu mau dengerin cerita random aku kapan pun.",
-  "I love how you can make me laugh without even trying.",
-  "Selera musik dan hal-hal favorit kamu yang selalu bikin aku kangen.",
-  "I love all the little memories we are building together.",
-  "Because you are you, and I'm so lucky to call you my girlfriend."
+  "you’re you, and that’s already more than enough reason for me.",
+  "because your existence makes my world a little brighter.",
+  "because you make ordinary days feel extraordinary.",
+  "because i love the way you care about me.",
+  "because you always make me feel loved.",
+  "because you make me feel like i have someone to come home to.",
+  "because your words have a way of making everything feel lighter.",
+  "because you never make me feel like i’m too much.",
+  "because you make me feel safe being myself.",
+  "because i get to call you mine.",
+  "because i love the way you express your feelings.",
+  "because you’re thoughtful in ways you probably don’t even realize.",
+  "because you remember the little things.",
+  "because you make me smile at my phone like an idiot.",
+  "because your messages are one of my favorite notifications.",
+  "because i love hearing about your day.",
+  "because i want to know every little detail about your life.",
+  "because you make me excited about the simplest things.",
+  "because you have the sweetest heart.",
+  "because you make love feel gentle.",
+  "because i love your personality.",
+  "because you’re someone i genuinely admire.",
+  "because you’re caring even when you have your own things to deal with.",
+  "because you try to understand me.",
+  "because you make an effort to communicate with me.",
+  "because you’re not afraid to show me affection.",
+  "because you have your own little ways of making me happy.",
+  "because i love how observant you are.",
+  "because there’s always something new i want to discover about you.",
+  "because i could never get tired of knowing you.",
+  "because your happiness matters to me.",
+  "because i want to be there for your achievements.",
+  "because i want to celebrate even your smallest victories.",
+  "because i want to hold your hand through difficult days.",
+  "because i want to be someone you can rely on.",
+  "because i want you to feel as loved as you make me feel.",
+  "because i want to take care of you.",
+  "because i want to remind you that you’re doing well.",
+  "because i want to see you become everything you’ve ever dreamed of.",
+  "because i want to be your biggest supporter.",
+  "because i love the way you reassure me.",
+  "because you make me feel appreciated.",
+  "because you remind me that i don’t have to figure everything out alone.",
+  "because you make me want to communicate better.",
+  "because you make me want to become a better partner.",
+  "because i want to learn how to love you in all the ways you need.",
+  "because i want to understand even the parts of you that are difficult to explain.",
+  "because i want to know what makes you uncomfortable so i can be more considerate.",
+  "because i want us to grow together.",
+  "because i want to keep choosing you.",
+  "because i love your little habits.",
+  "because i love the way you call me sayang.",
+  "because i love your random messages.",
+  "because i love our silly conversations.",
+  "because i love how we can be sweet and unserious at the same time.",
+  "because you make me laugh without even trying.",
+  "because i love seeing your name on my screen.",
+  "because i find myself looking forward to talking to you.",
+  "because even a simple goodnight from you makes my day feel complete.",
+  "because talking to you never feels like a chore.",
+  "because i love the person you are when nobody is watching.",
+  "because i admire how much effort you put into the things you care about.",
+  "because you have dreams worth chasing.",
+  "because i believe in your abilities.",
+  "because i love seeing you passionate about something.",
+  "because i want to witness all the beautiful things you’re going to accomplish.",
+  "because i want to see your dreams slowly become reality.",
+  "because i love that there’s so much more to you than what meets the eye.",
+  "because you’re a person i want to keep learning about.",
+  "because i’m proud of you, even for the things you think are insignificant.",
+  "because you make me believe in the beauty of being loved.",
+  "because you brought a different kind of happiness into my life.",
+  "because you make me excited about tomorrow.",
+  "because i love having you in my future plans.",
+  "because i want to make more memories with you.",
+  "because i want to experience new things with you.",
+  "because i want to know what it feels like to spend ordinary mornings with you.",
+  "because i want to laugh with you until we run out of breath.",
+  "because i want to be there for all the little milestones in your life.",
+  "because i want more monthsaries, anniversaries, and countless ordinary days with you.",
+  "because i don’t need you to be perfect to love you.",
+  "because i want to love you even on the days when you don’t feel lovable.",
+  "because you deserve patience, tenderness, and understanding.",
+  "because i want you to know that your feelings will always have a place with me.",
+  "because i don’t want you to feel like you have to hide your vulnerable side from me.",
+  "because i want to listen, even when you don’t know how to put things into words.",
+  "because i want to understand you instead of simply assuming things about you.",
+  "because i want us to solve things together rather than against each other.",
+  "because i want to keep making this relationship a safe place for both of us.",
+  "because loving you also means learning how to love you better every day.",
+  "because out of all the people i could have met, i’m so glad i met you.",
+  "because i’m grateful that our paths crossed.",
+  "because i never want you to underestimate how special you are to me.",
+  "because i want to keep discovering new reasons to fall in love with you.",
+  "because i would still choose to know you, even if i had to start all over again.",
+  "because i want to experience every version of life with you.",
+  "because i don’t just love having you in my present; i want you in my future, too.",
+  "because i want to keep choosing you, not just when it’s easy, but every day.",
+  "because you’re not just someone i love, you’re someone i genuinely want to build something beautiful with.",
+  "because after all these reasons, i know there will always be a thousand more reasons to love you."
 ];
 
-while (reasons.length < 100) {
-  reasons.push(`Reason #${reasons.length + 1} why I love you so much 🌿♡`);
-}
+const reasonsClosingNote = `and if you ever ask me why i love you, i don’t think i’ll ever have a complete answer. not because i don’t know why, but because i don’t think a hundred reasons, a thousand words, or even a lifetime would be enough to explain how much you mean to me.
+
+i love you, naly. always in more ways than you know🤍`;
 
 // ==========================================
 // 3. EDIT 5 TOP LAGU DI SINI (NO. 1 PALING TOP & PALING GEDE)
@@ -361,8 +463,8 @@ function renderScrollLoveLetter() {
   const safeLetter = escapeHTML(letter);
 
   featureContent.innerHTML = `
-    <h1 class="feature-title" id="letterHeading" tabindex="-1">A letter for you 💌</h1>
-    <p class="feature-subtitle">Tap pita merahnya buat ngelepas ikatan &amp; ngebuka gulungan suratnya, sayang.</p>
+    <h1 class="feature-title" id="letterHeading" tabindex="-1">Love Letter</h1>
+    <p class="feature-subtitle">a litte piece of my heart, wrapped in words and written just for you.</p>
     <style>
       .real-scroll-wrap {
         max-width: 440px;
@@ -826,12 +928,12 @@ function setupHiDPICanvas(canvas, logicalW, logicalH) {
 function renderLoveMeFlowerPage() {
   featureContent.innerHTML = `
     <p class="eyebrow" style="display:table; margin: 0 auto 8px;">a little garden for you</p>
-    <h1 class="feature-title" id="flowerHeading" tabindex="-1">Every Petal Says I Love You 🌼</h1>
-    <p class="feature-subtitle">minta tolong ditap tap ya sayang kelopaknya</p>
+    <h1 class="feature-title" id="flowerHeading" tabindex="-1">What Does the Flower Say?</h1>
+    <p class="feature-subtitle">let's find out what these little petals have to say, shall we?</p>
     <div class="garden-box">
       <div style="margin-bottom:8px;">
         <span id="petalStatusBanner" style="font-weight:700; font-size:13.5px; color:#233b27; background:#eef8ec; border:2px solid #3a6635; border-radius:999px; padding:5px 14px; display:inline-block;">
-          Tap kelopak bunganya! (Sisa: <span id="petalLeftCount">9</span>)
+          tap kelopak bunganya, cintaku! (Sisa: <span id="petalLeftCount">9</span>)
         </span>
       </div>
 
@@ -839,7 +941,7 @@ function renderLoveMeFlowerPage() {
 
       <div id="finalLoveNotif" class="hidden" style="margin-top:12px; background:linear-gradient(135deg, #eef8ec 0%, #d9efd4 100%); border:2px solid #3a6635; border-radius:16px; padding:14px; text-align:center;">
         <p style="font-weight:800; font-size:16px; color:#233b27; margin-bottom:10px; letter-spacing:0.02em;">
-          I LOVEEEE YOU MOREEE, SAYANGGGG
+          I LOVEEEE YOU MOREEE, SAYANGGGG!!!!!!!
         </p>
         <button type="button" class="small-button alt" id="replayLilyBtn">↻ Bunga Baru</button>
       </div>
@@ -1389,7 +1491,7 @@ function renderSavedReasonsListHTML() {
   if (savedArr.length === 0) {
     return `
       <p style="font-size:12.5px; color:#5d7860; font-style:italic;">
-        Belum ada yang di-save nih—pencet tombol <b>♡ Save</b> kalau ada alasan yang bikin kamu senyum!
+        belum ada nih yang disave sama pacarku. pencet tombol <b>♡ Save</b> ya sayang, kalo ada alasan yang kamu suka!
       </p>
     `;
   }
@@ -1427,10 +1529,11 @@ function renderReason(animate = true) {
   const total = reasons.length;
   const pct = Math.round(((reasonIndex + 1) / total) * 100);
   const isLoved = lovedReasons.has(reasonIndex);
+  const isLastReason = reasonIndex === total - 1;
 
   const buildHTML = () => {
     featureContent.innerHTML = `
-      <h1 class="feature-title" id="reasonsHeading" tabindex="-1">100 reasons why I love you ♡</h1>
+      <h1 class="feature-title" id="reasonsHeading" tabindex="-1">100 reasons why i love you</h1>
       <p class="feature-subtitle">even 100 reasons why i love you could never measure or put into words just how deeply i love you</p>
       <div class="progress-wrap"><div class="progress-fill" style="width:${pct}%"></div></div>
       <div class="reason-card" id="reasonCardBox">
@@ -1445,12 +1548,17 @@ function renderReason(animate = true) {
       <div class="reason-controls">
         <button type="button" class="small-button alt" id="prevReason" ${reasonIndex === 0 ? "disabled" : ""}>← Prev</button>
         <button type="button" class="small-button alt" id="randReason">🎲 Random</button>
-        <button type="button" class="small-button" id="nextReason">${reasonIndex === total - 1 ? "Start again ♡" : "Next →"}</button>
+        <button type="button" class="small-button" id="nextReason">${isLastReason ? "Start again ♡" : "Next →"}</button>
       </div>
+      ${isLastReason ? `
+        <div style="margin-top:16px; background:linear-gradient(160deg, #f5fbf3 0%, #e5f4e1 100%); border:2px dashed #3a6635; border-radius:16px; padding:16px; text-align:left; font-size:13.5px; line-height:1.7; color:#233b27; white-space:pre-line;">
+          ${escapeHTML(reasonsClosingNote)}
+        </div>
+      ` : ""}
       <div id="savedReasonsPanel" style="margin-top:16px; background:#ffffff; border:2px solid #9cc795; border-radius:16px; padding:14px;">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
           <span id="savedReasonsCount" style="font-weight:700; font-size:13.5px; color:#233b27;">
-            💚 Yang pacarku save (${lovedReasons.size})
+            💚 yang pacarku save (${lovedReasons.size})
           </span>
         </div>
         <div id="savedReasonsItems">${renderSavedReasonsListHTML()}</div>
@@ -1901,7 +2009,7 @@ function renderGameHub(stage) {
 
   featureContent.innerHTML = `
     <p class="eyebrow" style="display:table; margin: 0 auto 8px;">3 STAGE LOVE CHALLENGE</p>
-    <h1 class="feature-title" id="gameHeading" tabindex="-1">Mini Games 🎮</h1>
+    <h1 class="feature-title" id="gameHeading" tabindex="-1">Mini Games</h1>
     <p class="feature-subtitle">Seleseiin 3 game di bawah ini, sayang!</p>
     <div class="quest-top-bar">
       <button type="button" class="sfx-toggle-btn ${sfxEnabled ? "" : "muted"}" id="sfxToggleBtn">
@@ -1954,14 +2062,14 @@ function initLevel1Shooter() {
   const overlayEl = document.getElementById("shooterOverlay");
 
   const loveNotes = [
-    "I love you!", "You're so cute!", "My pretty girlfriend", "My favorite person",
-    "Sayang banget sama kamu!", "So lucky to have you", "Love you endlessly", "My safe place",
-    "Always on my mind", "Thank you for coming to my life", "My daily sunshine", "Sweetest girl ever",
-    "Miss you so much", "My heart belongs to you", "Cutest human alive", "Best thing in my life",
-    "Falling for you daily", "I love you more than you know", "You make me smile", "Prettiest smile ever",
-    "My cozy comfort", "Adore you endlessly", "My favorite notification", "So proud of you",
-    "I love you, always.", "Worth every mile", "My sweet sweetheart", "Endless love for you",
-    "You're my home", "I'm yours, sayang"
+    "i love you!", "you're so cute!", "my pretty girlfriend", "my favorite person",
+    "sayang banget sama kamu!", "so lucky to have you", "love you endlessly", "my safe place",
+    "always on my mind", "thank you for coming to my life", "my daily sunshine", "sweetest girl ever",
+    "miss you so much", "my heart belongs to you", "cutest human alive", "best thing in my life",
+    "falling for you daily", "i love you more than you know", "you make me smile", "prettiest smile ever",
+    "my cozy comfort", "adore you endlessly", "my favorite notification", "so proud of you",
+    "i love you, always.", "worth every mile", "my sweet sweetheart", "endless love for you",
+    "you're my home", "i'm yours, sayang"
   ];
 
   let score = 0;
@@ -2003,8 +2111,8 @@ function initLevel1Shooter() {
       saveProgressToStorage();
       SFX.winLevel();
       overlayEl.innerHTML = `
-        <h3>Yeay, Targetnya Tercapai. Pacarku Keren!</h3>
-        <p>Skor kamu <b>${score}</b>! Siap ga sayang lanjut ke Level 2?</p>
+        <h3>Yeyy, targetnya udah kecapai. pacarku keren!</h3>
+        <p>Skor kamu <b>${score}</b>! siap ga sayang lanjut ke level 2?</p>
         <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
           <button type="button" class="small-button alt" id="retryLv1">Main lagi</button>
           <button type="button" class="small-button" id="nextLv2">Lanjut Level 2 →</button>
@@ -2132,9 +2240,9 @@ const WORD_SEARCH_SETS = [
   {
     words: ["SPECIAL", "MEMORY", "COMFORT", "SMILE", "LUCKY", "ALWAYS"],
     paragraphHTML: `
-      Sayang, every day with you feels a little more <span class="ws-bold" data-word="SPECIAL">SPECIAL</span>,
-      and every <span class="ws-bold" data-word="MEMORY">MEMORY</span> we make is something I want to keep forever.
-      Thank you for always being my <span class="ws-bold" data-word="COMFORT">COMFORT</span> and my favorite reason to
+      sayang, every day with you feels a little more <span class="ws-bold" data-word="SPECIAL">SPECIAL</span>,
+      and every <span class="ws-bold" data-word="MEMORY">MEMORY</span> we make is something i want to keep forever.
+      thank you for always being my <span class="ws-bold" data-word="COMFORT">COMFORT</span> and my favorite reason to
       <span class="ws-bold" data-word="SMILE">SMILE</span>. I feel so <span class="ws-bold" data-word="LUCKY">LUCKY</span>
       to call you mine, <span class="ws-bold" data-word="ALWAYS">ALWAYS</span>. ♡
     `,
@@ -2152,7 +2260,7 @@ const WORD_SEARCH_SETS = [
   {
     words: ["FOREVER", "WARMTH", "REASON", "CLOSER", "HEART", "CHOSE"],
     paragraphHTML: `
-      Out of everyone, I am glad you <span class="ws-bold" data-word="CHOSE">CHOSE</span> me. Even from afar,
+      out of everyone, i am glad you <span class="ws-bold" data-word="CHOSE">CHOSE</span> me. even from afar,
       you bring so much <span class="ws-bold" data-word="WARMTH">WARMTH</span> into my days and remain my favorite
       <span class="ws-bold" data-word="REASON">REASON</span> to keep going. No matter the miles, my
       <span class="ws-bold" data-word="HEART">HEART</span> feels <span class="ws-bold" data-word="CLOSER">CLOSER</span>
@@ -2172,10 +2280,10 @@ const WORD_SEARCH_SETS = [
   {
     words: ["DISTANCE", "PROMISE", "LAUGH", "PROUD", "SAFE", "HOME"],
     paragraphHTML: `
-      No <span class="ws-bold" data-word="DISTANCE">DISTANCE</span> can ever change how much I adore you.
-      You are my <span class="ws-bold" data-word="SAFE">SAFE</span> place, the one who makes me
-      <span class="ws-bold" data-word="LAUGH">LAUGH</span> endlessly, and the person I am most
-      <span class="ws-bold" data-word="PROUD">PROUD</span> of. I <span class="ws-bold" data-word="PROMISE">PROMISE</span>
+      no <span class="ws-bold" data-word="DISTANCE">DISTANCE</span> can ever change how much i adore you.
+      you are my <span class="ws-bold" data-word="SAFE">SAFE</span> place, the one who makes me
+      <span class="ws-bold" data-word="LAUGH">LAUGH</span> endlessly, and the person i am most
+      <span class="ws-bold" data-word="PROUD">PROUD</span> of. i <span class="ws-bold" data-word="PROMISE">PROMISE</span>
       to keep choosing you until we finally share the same <span class="ws-bold" data-word="HOME">HOME</span>. ♡
     `,
     grid: [
@@ -2322,7 +2430,7 @@ function initLevel2WordSearch(forcedSetIdx = null) {
         window.removeEventListener("pointermove", onPointerMove);
         window.removeEventListener("pointerup", onPointerUp);
         document.getElementById("wsWinBox").innerHTML = `
-          <p style="font-weight:700; color:#3a6635; margin-bottom:8px;">Semua kata ketemu! Kamu hebat banget 💚</p>
+          <p style="font-weight:700; color:#3a6635; margin-bottom:8px;">yey, semua kata udah ketemu. hebat sekali pacarku</p>
           <button type="button" class="small-button" id="goLv3Btn">Lanjut Level 3 (Final Stage) →</button>
         `;
         document.getElementById("goLv3Btn").onclick = () => renderGameHub(3);
@@ -2386,7 +2494,7 @@ function initLevel3Maze() {
   container.innerHTML = `
     <div class="game-area">
       <p style="font-weight:700; font-size:15px;">Ael always finds her way back to Naly</p>
-      <p style="font-size:12.5px; color:#5d7860; margin-bottom:10px;">Kumpulkan <b>4 💚</b> di labirin lalu jalan menuju rumah! (<b>A</b> = arah hati, <b>B</b> = reset)</p>
+      <p style="font-size:12.5px; color:#5d7860; margin-bottom:10px;">kumpulin <b>4 💚</b> yang ada di labirinnya, sayang! (<b>A</b> = arah hati, <b>B</b> = reset)</p>
       <div class="handheld-body">
         <div class="handheld-bezel">
           <div class="handheld-hud">
