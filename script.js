@@ -99,7 +99,7 @@ i hope i can love you in ways that make you feel appreciated, understood, respec
 i love you more than these little words could ever explain, sayang. and i’ll keep finding new ways to remind you of that.
 
 Yours, with all my love,
-${Ael}`;
+${myName.toLowerCase()}`;
 
 // ==========================================
 // 2. 100 REASONS WHY I LOVE YOU (LOWERCASE)
@@ -464,7 +464,7 @@ function renderScrollLoveLetter() {
 
   featureContent.innerHTML = `
     <h1 class="feature-title" id="letterHeading" tabindex="-1">Love Letter</h1>
-    <p class="feature-subtitle">a litte piece of my heart, wrapped in words and written just for you.</p>
+    <p class="feature-subtitle">a little piece of my heart, wrapped in words and written just for you.</p>
     <style>
       .real-scroll-wrap {
         max-width: 440px;
@@ -606,7 +606,7 @@ function renderScrollLoveLetter() {
           transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
       }
       .unfurled-letter-sheet.open {
-        max-height: 1600px;
+        max-height: 2400px;
         opacity: 1;
         transform: translateY(0);
       }
@@ -943,12 +943,12 @@ function renderLoveMeFlowerPage() {
         <p style="font-weight:800; font-size:16px; color:#233b27; margin-bottom:10px; letter-spacing:0.02em;">
           I LOVEEEE YOU MOREEE, SAYANGGGG!!!!!!!
         </p>
-        <button type="button" class="small-button alt" id="replayLilyBtn">↻ Bunga Baru</button>
+        <button type="button" class="small-button alt replay-lily-btn">↻ Bunga Baru</button>
       </div>
 
       <div id="flowerActionRow" style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
         <button type="button" class="small-button" id="pluckPetalBtn">🌼 Cabut Kelopak</button>
-        <button type="button" class="small-button alt" id="replayLilyBtn">↻ Bunga Baru</button>
+        <button type="button" class="small-button alt replay-lily-btn">↻ Bunga Baru</button>
       </div>
     </div>`;
 
@@ -1043,7 +1043,7 @@ function startSmoothDaisyLoveMeNot() {
 
     if (banner) {
       if (petals.length > 0) {
-        banner.innerHTML = `Tap kelopak bunganya! (Sisa: <span id="petalLeftCount">${petals.length}</span>)`;
+        banner.innerHTML = `tap kelopak bunganya, cintaku! (Sisa: <span id="petalLeftCount">${petals.length}</span>)`;
       } else {
         banner.innerHTML = `✨ Semua kelopak tercabut — <b>LOVES ME ♡</b>`;
       }
@@ -1124,7 +1124,7 @@ function startSmoothDaisyLoveMeNot() {
   });
 
   document.getElementById("pluckPetalBtn").onclick = () => pluckNextPetal();
-  featureContent.querySelectorAll("#replayLilyBtn").forEach(btn => {
+  featureContent.querySelectorAll(".replay-lily-btn").forEach(btn => {
     btn.onclick = () => resetFlower();
   });
 
@@ -1518,7 +1518,7 @@ function syncSavedReasonsUI() {
     favBtn.textContent = isLoved ? "💖 Saved" : "♡ Save";
   }
   if (countLabel) {
-    countLabel.textContent = `💚 Yang pacarku save (${lovedReasons.size})`;
+    countLabel.textContent = `💚 yang pacarku save (${lovedReasons.size})`;
   }
   if (itemsBox) {
     itemsBox.innerHTML = renderSavedReasonsListHTML();
