@@ -65,6 +65,11 @@ document.getElementById("noBtn").addEventListener("click", () => showScreen("no"
 document.getElementById("tryAgainBtn").addEventListener("click", () => showScreen("welcome"));
 document.getElementById("backBtn").addEventListener("click", () => showScreen("home"));
 
+const backToWelcomeBtn = document.getElementById("backToWelcomeBtn");
+if (backToWelcomeBtn) {
+  backToWelcomeBtn.addEventListener("click", () => showScreen("welcome"));
+}
+
 document.querySelectorAll("[data-open]").forEach(btn => {
   btn.addEventListener("click", () => openFeature(btn.dataset.open));
 });
@@ -444,7 +449,8 @@ function mountFeatureContent(feature) {
   } else if (feature === "music") {
     renderTop5Songs();
   } else if (feature === "game") {
-    renderGameHub(unlockedStage > 3 ? 4 : unlockedStage);
+    // Selalu mulai dari Stage 1 saat membuka kartu game agar 3 gamenya tampil
+    renderGameHub(1);
   }
 }
 
@@ -457,7 +463,7 @@ function openFeature(feature) {
 }
 
 // ==========================================
-// 1. LOVE LETTER (PITA TERBUKA -> GULUNGAN TURUN)
+// 1. LOVE LETTER (PITA TERBUKA -> GULUNGAN TURUN UTUH)
 // ==========================================
 function renderScrollLoveLetter() {
   const safeLetter = escapeHTML(letter);
@@ -601,19 +607,24 @@ function renderScrollLoveLetter() {
         overflow: hidden;
         transform: translateY(-14px);
         transition:
-          max-height 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-          opacity 0.6s ease 0.18s,
-          transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+          opacity 0.6s ease 0.12s,
+          transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
       }
       .unfurled-letter-sheet.open {
-        max-height: 2400px;
+        max-height: none;
+        overflow: visible;
         opacity: 1;
         transform: translateY(0);
+      }
+      .letter-paper-full {
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
       }
       .letter-body-revealed {
         opacity: 0;
         transform: translateY(8px);
-        transition: opacity 0.55s ease 0.32s, transform 0.55s ease 0.32s;
+        transition: opacity 0.55s ease 0.25s, transform 0.55s ease 0.25s;
       }
       .unfurled-letter-sheet.open .letter-body-revealed {
         opacity: 1;
@@ -673,10 +684,10 @@ function renderScrollLoveLetter() {
       </div>
 
       <div class="unfurled-letter-sheet" id="unfurledLetterSheet">
-        <div class="letter-paper" style="margin-top:0;">
+        <div class="letter-paper letter-paper-full" style="margin-top:0;">
           <div class="letter-body-revealed">${safeLetter}</div>
         </div>
-        <div style="text-align:center; margin-top:12px;">
+        <div style="text-align:center; margin-top:14px; padding-bottom:6px;">
           <button type="button" class="small-button alt" id="rebindScrollBtn">🎀 Ikat &amp; Gulung Lagi</button>
         </div>
       </div>
@@ -1615,17 +1626,39 @@ function injectQuestStyles() {
   style.textContent = `
     .quest-top-bar {
       display: flex;
-      justify-content: flex-end;
+      justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .stage-pills {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .stage-pill-btn {
+      background: #ffffff;
+      border: 1.5px solid #9cc795;
+      color: #2d5229;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .stage-pill-btn.active {
+      background: #3a6635;
+      border-color: #2d5229;
+      color: #ffffff;
     }
     .sfx-toggle-btn {
       background: #eef8ec;
       border: 2px solid #3a6635;
       color: #233b27;
       border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 11.5px;
+      padding: 4px 11px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -2012,6 +2045,12 @@ function renderGameHub(stage) {
     <h1 class="feature-title" id="gameHeading" tabindex="-1">Mini Games</h1>
     <p class="feature-subtitle">Seleseiin 3 game di bawah ini, sayang!</p>
     <div class="quest-top-bar">
+      <div class="stage-pills">
+        <button type="button" class="stage-pill-btn ${stage === 1 ? "active" : ""}" data-stage="1">1. Shooter</button>
+        <button type="button" class="stage-pill-btn ${stage === 2 ? "active" : ""}" data-stage="2">2. Words</button>
+        <button type="button" class="stage-pill-btn ${stage === 3 ? "active" : ""}" data-stage="3">3. Maze</button>
+        ${unlockedStage >= 4 ? `<button type="button" class="stage-pill-btn ${stage === 4 ? "active" : ""}" data-stage="4">🏆 Award</button>` : ""}
+      </div>
       <button type="button" class="sfx-toggle-btn ${sfxEnabled ? "" : "muted"}" id="sfxToggleBtn">
         ${sfxEnabled ? "🔊 SFX ON" : "🔇 SFX OFF"}
       </button>
@@ -2021,6 +2060,13 @@ function renderGameHub(stage) {
 
   const heading = document.getElementById("gameHeading");
   if (heading) heading.focus({ preventScroll: true });
+
+  featureContent.querySelectorAll(".stage-pill-btn").forEach(btn => {
+    btn.onclick = () => {
+      SFX.selectTick();
+      renderGameHub(Number(btn.dataset.stage));
+    };
+  });
 
   document.getElementById("sfxToggleBtn").onclick = () => {
     sfxEnabled = !sfxEnabled;
