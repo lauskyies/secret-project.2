@@ -6,135 +6,155 @@
   <title>A little gift for you</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&family=Fredoka:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="floating-hearts" aria-hidden="true"></div>
 
-  <main class="app-shell">
-    <!-- 1. HALAMAN PEMBUKA -->
-    <section id="welcome" class="screen active-screen">
-      <div class="window-card welcome-card">
-        <div class="window-bar">
-          <div class="window-dots"><span></span><span></span><span></span></div>
-          <span class="window-close">×</span>
+  <!-- 1. HALAMAN PEMBUKA -->
+  <section id="welcome" class="screen active-screen">
+    <div class="window-card center">
+      <div class="window-bar">
+        <div class="dots">
+          <span class="dot d1"></span>
+          <span class="dot d2"></span>
+          <span class="dot d3"></span>
         </div>
-        <div class="window-body">
-          <h1 class="hero-title">Hello, sweetheart!</h1>
-          <p class="hero-sub">There's a little gift from me. Do you want to see your gift?</p>
-          <div class="btn-row">
-            <button type="button" class="pill-btn primary" id="yesBtn">Yes, please!</button>
-            <button type="button" class="pill-btn secondary" id="noBtn">No, thanks</button>
-          </div>
-          <p class="tiny-footer">made with lots of love</p>
+        <span></span>
+        <span>×</span>
+      </div>
+      <div class="card-body">
+        <h1 class="hero-title">Hello, sweetheart!</h1>
+        <p class="copy-text">There's a little gift from me. Do you want to see your gift?</p>
+        <div class="button-row">
+          <button type="button" class="btn primary" id="yesBtn">Yes, please!</button>
+          <button type="button" class="btn secondary" id="noBtn">No, thanks</button>
+        </div>
+        <p class="small-note">made with lots of love</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. HALAMAN KALAU KLIK "NO, THANKS" -->
+  <section id="noScreen" class="screen hidden">
+    <div class="window-card center">
+      <div class="window-bar">
+        <div class="dots">
+          <span class="dot d1"></span>
+          <span class="dot d2"></span>
+          <span class="dot d3"></span>
+        </div>
+        <span></span>
+        <span>×</span>
+      </div>
+      <div class="card-body">
+        <div class="sad-sticker">🥺</div>
+        <h1>Are you sure?</h1>
+        <p class="copy-text">I made this little corner especially for you...</p>
+        <div class="button-row">
+          <button type="button" class="btn primary" id="tryAgainBtn">Okay, let me see!</button>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- 2. HALAMAN KALAU KLIK "NO, THANKS" -->
-    <section id="noScreen" class="screen hidden">
-      <div class="window-card welcome-card">
+  <!-- 3. HALAMAN UTAMA MENU HADIAH -->
+  <section id="giftHome" class="screen hidden">
+    <div class="home-wrap">
+      <header class="site-header">
         <div class="window-bar">
-          <div class="window-dots"><span></span><span></span><span></span></div>
-          <span class="window-close">×</span>
-        </div>
-        <div class="window-body">
-          <h1 class="hero-title">Are you sure? 🥺</h1>
-          <p class="hero-sub">I made this little corner especially for you...</p>
-          <div class="btn-row">
-            <button type="button" class="pill-btn primary" id="tryAgainBtn">Okay, let me see!</button>
+          <div class="dots">
+            <span class="dot d1"></span>
+            <span class="dot d2"></span>
+            <span class="dot d3"></span>
           </div>
+          <span></span>
+          <span>×</span>
         </div>
-      </div>
-    </section>
-
-    <!-- 3. HALAMAN UTAMA MENU HADIAH -->
-    <section id="giftHome" class="screen hidden">
-      <div class="window-card home-header-card">
-        <div class="window-bar">
-          <div class="window-dots"><span></span><span></span><span></span></div>
-          <span class="window-close">×</span>
-        </div>
-        <div class="window-body">
+        <div class="header-body">
           <div style="text-align:left; margin-bottom:10px;">
-            <button type="button" class="back-pill" id="backToWelcomeBtn">← back to start</button>
+            <button type="button" class="back-button" id="backToWelcomeBtn" style="margin-bottom:0;">← back to start</button>
           </div>
-          <h1 class="home-title">These are special for<br><span>my lovely girlfriend</span></h1>
-          <p class="hero-sub">Tap any card below to open your little surprises.</p>
+          <h1>These are special for<br><span>my lovely girlfriend</span></h1>
+          <p class="copy-text">Tap any card below to open your little surprises.</p>
         </div>
+      </header>
+
+      <div class="gift-grid">
+        <button type="button" class="gift-card" data-open="letter" aria-label="Open Love Letter">
+          <div class="mini-bar">
+            <span>•••</span>
+            <span class="badge">01</span>
+          </div>
+          <div class="card-inner icon-only">
+            <span class="big-emoji">💌</span>
+          </div>
+        </button>
+
+        <button type="button" class="gift-card" data-open="flowers" aria-label="Open Virtual Flower">
+          <div class="mini-bar">
+            <span>•••</span>
+            <span class="badge">02</span>
+          </div>
+          <div class="card-inner icon-only">
+            <span class="big-emoji">🌼</span>
+          </div>
+        </button>
+
+        <button type="button" class="gift-card" data-open="reasons" aria-label="Open 100 Reasons">
+          <div class="mini-bar">
+            <span>•••</span>
+            <span class="badge">03</span>
+          </div>
+          <div class="card-inner icon-only">
+            <span class="big-emoji">💚</span>
+          </div>
+        </button>
+
+        <button type="button" class="gift-card" data-open="music" aria-label="Open Songs">
+          <div class="mini-bar">
+            <span>•••</span>
+            <span class="badge">04</span>
+          </div>
+          <div class="card-inner icon-only">
+            <span class="big-emoji">🎧</span>
+          </div>
+        </button>
+
+        <button type="button" class="gift-card" data-open="game" aria-label="Open Mini Games">
+          <div class="mini-bar">
+            <span>•••</span>
+            <span class="badge">05</span>
+          </div>
+          <div class="card-inner icon-only">
+            <span class="big-emoji">🎮</span>
+          </div>
+        </button>
       </div>
 
-      <div class="cards-grid">
-        <button type="button" class="window-card gift-tile" data-open="letter" aria-label="Open Love Letter">
-          <div class="window-bar">
-            <div class="window-dots"><span></span><span></span><span></span></div>
-            <span class="tile-tag">01</span>
-          </div>
-          <div class="tile-body">
-            <span class="tile-icon">💌</span>
-          </div>
-        </button>
+      <footer>made with lots of love ♡</footer>
+    </div>
+  </section>
 
-        <button type="button" class="window-card gift-tile" data-open="flowers" aria-label="Open Virtual Flower">
-          <div class="window-bar">
-            <div class="window-dots"><span></span><span></span><span></span></div>
-            <span class="tile-tag">02</span>
-          </div>
-          <div class="tile-body">
-            <span class="tile-icon">🌼</span>
-          </div>
-        </button>
-
-        <button type="button" class="window-card gift-tile" data-open="reasons" aria-label="Open 100 Reasons">
-          <div class="window-bar">
-            <div class="window-dots"><span></span><span></span><span></span></div>
-            <span class="tile-tag">03</span>
-          </div>
-          <div class="tile-body">
-            <span class="tile-icon">💚</span>
-          </div>
-        </button>
-
-        <button type="button" class="window-card gift-tile" data-open="music" aria-label="Open Songs">
-          <div class="window-bar">
-            <div class="window-dots"><span></span><span></span><span></span></div>
-            <span class="tile-tag">04</span>
-          </div>
-          <div class="tile-body">
-            <span class="tile-icon">🎧</span>
-          </div>
-        </button>
-
-        <button type="button" class="window-card gift-tile center-tile" data-open="game" aria-label="Open Mini Games">
-          <div class="window-bar">
-            <div class="window-dots"><span></span><span></span><span></span></div>
-            <span class="tile-tag">05</span>
-          </div>
-          <div class="tile-body">
-            <span class="tile-icon">🎮</span>
-          </div>
-        </button>
-      </div>
-    </section>
-
-    <!-- 4. HALAMAN KONTEN FITUR -->
-    <section id="featureScreen" class="screen hidden">
-      <div class="window-card feature-card">
-        <div class="window-bar">
-          <div class="window-dots"><span></span><span></span><span></span></div>
-          <span class="window-title" id="featureFileName"></span>
-          <span class="window-close">×</span>
+  <!-- 4. HALAMAN KONTEN FITUR -->
+  <section id="featureScreen" class="screen hidden">
+    <div class="window-card">
+      <div class="window-bar">
+        <div class="dots">
+          <span class="dot d1"></span>
+          <span class="dot d2"></span>
+          <span class="dot d3"></span>
         </div>
-        <div class="window-body">
-          <div style="text-align:left; margin-bottom:12px;">
-            <button type="button" class="back-pill" id="backBtn">← back to our gifts</button>
-          </div>
-          <div id="featureContent"></div>
-        </div>
+        <span id="featureFileName"></span>
+        <span>×</span>
       </div>
-    </section>
-  </main>
+      <div class="card-body">
+        <button type="button" class="back-button" id="backBtn">← back to our gifts</button>
+        <div id="featureContent"></div>
+      </div>
+    </div>
+  </section>
 
   <script src="script.js"></script>
 </body>
