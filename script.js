@@ -81,7 +81,7 @@ const girlfriendName = "Naly";
 const myName = "Ael";
 
 // ==========================================
-// 1. EDIT LOVE LETTER KAMU DI SINI
+// 1. LOVE LETTER
 // ==========================================
 const letter = `My dearest Naly,
 
@@ -107,7 +107,7 @@ Yours, with all my love,
 ${myName.toLowerCase()}`;
 
 // ==========================================
-// 2. 100 REASONS WHY I LOVE YOU (LOWERCASE)
+// 2. 100 REASONS WHY I LOVE YOU
 // ==========================================
 const reasons = [
   "you’re you, and that’s already more than enough reason for me.",
@@ -217,53 +217,38 @@ const reasonsClosingNote = `and if you ever ask me why i love you, i don’t thi
 i love you, naly. always in more ways than you know🤍`;
 
 // ==========================================
-// 3. EDIT 5 TOP LAGU DI SINI (NO. 1 PALING TOP & PALING GEDE)
+// 3. 5 LAGU SPOTIFY EMBED (NOTE ALL LOWERCASE)
 // ==========================================
-const topSongs = [
+const spotifySongs = [
   {
     rank: 1,
     isTopOne: true,
-    title: "[Judul Lagu Paling Top #1]",
-    artist: "[Nama Penyanyi]",
-    cover: "song-cover-1.jpg",
-    audio: "our-song-1.mp3",
-    note: "lagu ini bener-bener ngingetin aku sama pacarku"
+    trackId: "36m8Yzjrp6tKWltuf2PM1X",
+    note: "lagu nomor satu yang selalu bikin kepikiran kamu setiap saat"
   },
   {
     rank: 2,
     isTopOne: false,
-    title: "[Judul Lagu #2]",
-    artist: "[Nama Penyanyi]",
-    cover: "song-cover-2.jpg",
-    audio: "our-song-2.mp3",
-    note: "Bikin keingat senyum kamu pas lagi santai."
+    trackId: "2aL4lMGhWdPpyPL6COPou7",
+    note: "vibe-nya hangat banget, persis kayak cara kamu bikin aku tenang"
   },
   {
     rank: 3,
     isTopOne: false,
-    title: "[Judul Lagu #3]",
-    artist: "[Nama Penyanyi]",
-    cover: "song-cover-3.jpg",
-    audio: "our-song-3.mp3",
-    note: "Sering aku puter pas lagi kangen berat."
+    trackId: "3hEfpBHxgieRLz4t3kLNEg",
+    note: "sering kepikiran kamu pas dengerin bagian reff-nya"
   },
   {
     rank: 4,
     isTopOne: false,
-    title: "[Judul Lagu #4]",
-    artist: "[Nama Penyanyi]",
-    cover: "song-cover-4.jpg",
-    audio: "our-song-4.mp3",
-    note: "Vibe-nya hangat banget, persis kayak kamu."
+    trackId: "4jW4IURFIhRDqUwpMgjOAf",
+    note: "pas banget diputer pas lagi kangen berat sama kamu"
   },
   {
     rank: 5,
     isTopOne: false,
-    title: "[Judul Lagu #5]",
-    artist: "[Nama Penyanyi]",
-    cover: "song-cover-5.jpg",
-    audio: "our-song-5.mp3",
-    note: "Lagu penutup yang selalu bikin hati adem."
+    trackId: "0MJ5wKsPEeihONNfugHGy7",
+    note: "penutup manis yang selalu bikin hati adem sebelum tidur"
   }
 ];
 
@@ -273,9 +258,7 @@ function loadSavedProgress() {
     const validLoved = Array.isArray(rawLoved)
       ? rawLoved.filter(n => Number.isInteger(n) && n >= 0 && n < reasons.length)
       : [];
-    const rawStage = Number(localStorage.getItem("love_site_unlocked_stage") || "1");
-    const validStage = Number.isInteger(rawStage) && rawStage >= 1 && rawStage <= 4 ? rawStage : 1;
-    return { loved: new Set(validLoved), stage: validStage };
+    return { loved: new Set(validLoved), stage: 1 };
   } catch (e) {
     return { loved: new Set(), stage: 1 };
   }
@@ -293,6 +276,7 @@ function saveProgressToStorage() {
 const initialProgress = loadSavedProgress();
 let reasonIndex = 0;
 let lovedReasons = initialProgress.loved;
+// Mulai dari 1 agar Level 1 harus diselesaikan dulu & Award belum tampil
 let unlockedStage = initialProgress.stage;
 let wsSessionRotated = false;
 let sfxEnabled = true;
@@ -394,9 +378,6 @@ const SFX = (() => {
   };
 })();
 
-// ==========================================
-// EMOJI SPRINKLE BURST
-// ==========================================
 function spawnEmojiSprinkle(count = 28) {
   const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const total = prefersReduced ? Math.min(8, count) : count;
@@ -449,7 +430,6 @@ function mountFeatureContent(feature) {
   } else if (feature === "music") {
     renderTop5Songs();
   } else if (feature === "game") {
-    // Selalu mulai dari Stage 1 saat membuka kartu game agar 3 gamenya tampil
     renderGameHub(1);
   }
 }
@@ -463,7 +443,7 @@ function openFeature(feature) {
 }
 
 // ==========================================
-// 1. LOVE LETTER (PITA TERBUKA -> GULUNGAN TURUN UTUH)
+// 1. LOVE LETTER
 // ==========================================
 function renderScrollLoveLetter() {
   const safeLetter = escapeHTML(letter);
@@ -545,11 +525,6 @@ function renderScrollLoveLetter() {
         filter: drop-shadow(0 5px 8px rgba(110, 12, 24, 0.34));
         animation: bowPulse 2.2s ease-in-out infinite;
         transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
-      }
-      .bow-button:focus-visible {
-        outline: 3px solid #2d5229;
-        outline-offset: 4px;
-        border-radius: 14px;
       }
       .bow-loop-left {
         transform-origin: 54px 34px;
@@ -635,26 +610,6 @@ function renderScrollLoveLetter() {
         0%, 100% { transform: scale(1) rotate(0deg); }
         50% { transform: scale(1.06) rotate(-2deg); }
       }
-      @media (hover: hover) {
-        .rolled-scroll-card:hover .bow-button {
-          transform: scale(1.08);
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .bow-button { animation: none; }
-        .rolled-scroll-card,
-        .scroll-band,
-        .bow-button,
-        .bow-loop-left,
-        .bow-loop-right,
-        .bow-tail-left,
-        .bow-tail-right,
-        .unfurled-letter-sheet,
-        .letter-body-revealed {
-          transition-duration: 0.08s !important;
-          transition-delay: 0s !important;
-        }
-      }
     </style>
 
     <div class="real-scroll-wrap" id="realScrollWrap">
@@ -704,7 +659,6 @@ function renderScrollLoveLetter() {
   if (heading) heading.focus({ preventScroll: true });
 
   let opening = false;
-
   function triggerUntieAndUnroll() {
     if (opening || wrap.classList.contains("untied")) return;
     opening = true;
@@ -738,56 +692,40 @@ function renderScrollLoveLetter() {
 }
 
 // ==========================================
-// 2. TOP 5 LAGU (#1 PALING GEDE + CATATAN SPESIAL)
+// 2. 5 LAGU SPOTIFY EMBED (TANPA DOWNLOAD)
 // ==========================================
 function renderTop5Songs() {
-  const cardsHTML = topSongs.map(song => {
-    const fallbackSvg = `data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22><rect width=%22120%22 height=%22120%22 fill=%22%23cbe3c5%22/><text x=%2250%25%22 y=%2258%25%22 font-size=%2242%22 text-anchor=%22middle%22>${song.isTopOne ? "💚" : "🎵"}</text></svg>`;
-
-    if (song.isTopOne) {
-      return `
-        <div class="music-box" style="padding:22px 18px; border:2.5px solid #3a6635; background:linear-gradient(160deg, #f5fbf3 0%, #e4f4e0 100%); margin-bottom:14px;">
-          <div style="display:inline-block; background:#3a6635; color:#ffffff; font-size:11px; font-weight:700; padding:4px 12px; border-radius:999px; margin-bottom:10px; letter-spacing:0.06em;">
-            ★ TOP #1 FAVORITE
-          </div>
-          <div class="vinyl-disc" id="vinylDisc-${song.rank}" style="width:136px; height:136px; margin:0 auto 12px;">
-            <img class="album-art" src="${escapeHTML(song.cover)}" alt="${escapeHTML(song.title)}" onerror="this.src='${fallbackSvg}'">
-          </div>
-          <h2 style="font-size:21px; color:#233b27;">${escapeHTML(song.title)}</h2>
-          <p style="color:#5d7860; font-size:13.5px; margin-top:3px;">${escapeHTML(song.artist)}</p>
-          <p style="margin-top:8px; font-size:13px; font-weight:700; color:#2d5229; background:#ffffff; border:1.5px solid #9cc795; border-radius:12px; padding:8px 12px; display:inline-block;">
-            “${escapeHTML(song.note)}”
-          </p>
-          <audio id="songPlayer-${song.rank}" controls preload="metadata" style="margin-top:12px; width:100%;">
-            <source src="${escapeHTML(song.audio)}" type="audio/mpeg">
-            Browser kamu tidak mendukung pemutar audio.
-          </audio>
-        </div>
-      `;
-    }
+  const cardsHTML = spotifySongs.map(song => {
+    const embedUrl = `https://open.spotify.com/embed/track/${encodeURIComponent(song.trackId)}?utm_source=generator`;
+    const frameHeight = song.isTopOne ? 152 : 84;
 
     return `
-      <div style="display:flex; gap:12px; align-items:center; background:#ffffff; border:1.5px solid #b6d6b0; border-radius:16px; padding:11px 13px; margin-bottom:10px; text-align:left;">
-        <div style="font-weight:700; font-size:13px; color:#3a6635; background:#eef8ec; border:1.5px solid #9cc795; width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
-          #${song.rank}
+      <div style="background:${song.isTopOne ? "linear-gradient(160deg, #f5fbf3 0%, #e4f4e0 100%)" : "#ffffff"}; border:${song.isTopOne ? "2.5px solid #3a6635" : "1.5px solid #9cc795"}; border-radius:18px; padding:${song.isTopOne ? "16px" : "12px"}; margin-bottom:12px; text-align:left;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+          <span style="font-size:11px; font-weight:700; color:#ffffff; background:#3a6635; padding:3px 10px; border-radius:999px;">
+            ${song.isTopOne ? "★ TOP #1 FAVORITE" : `TRACK #${song.rank}`}
+          </span>
         </div>
-        <img src="${escapeHTML(song.cover)}" alt="${escapeHTML(song.title)}" onerror="this.src='${fallbackSvg}'"
-             style="width:52px; height:52px; border-radius:12px; object-fit:cover; border:1.5px solid #9cc795; flex-shrink:0;">
-        <div style="flex:1; min-width:0;">
-          <div style="font-weight:700; font-size:14.5px; color:#233b27;">${escapeHTML(song.title)}</div>
-          <div style="font-size:12px; color:#5d7860;">${escapeHTML(song.artist)}</div>
-          <div style="font-size:11.5px; color:#3a6635; margin-top:2px;">${escapeHTML(song.note)}</div>
-          <audio id="songPlayer-${song.rank}" controls preload="metadata" style="margin-top:7px; width:100%; height:32px;">
-            <source src="${escapeHTML(song.audio)}" type="audio/mpeg">
-          </audio>
-        </div>
+        <iframe
+          style="border-radius:12px; display:block;"
+          src="${embedUrl}"
+          width="100%"
+          height="${frameHeight}"
+          frameBorder="0"
+          allowfullscreen=""
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy">
+        </iframe>
+        <p style="margin-top:8px; font-size:12.5px; color:#233b27; background:#f5fbf3; border:1px dashed #8fb78a; border-radius:10px; padding:7px 11px;">
+          ${escapeHTML(song.note)}
+        </p>
       </div>
     `;
   }).join("");
 
   featureContent.innerHTML = `
     <h1 class="feature-title" id="musicHeading" tabindex="-1">Top 5 songs for you 🎧</h1>
-    <p class="feature-subtitle">Lima lagu pilihan khusus buat kamu — yang paling atas paling spesial.</p>
+    <p class="feature-subtitle">lima lagu dari spotify yang bisa langsung kamu play di sini</p>
     <div style="max-width:440px; margin:0 auto;">
       ${cardsHTML}
     </div>
@@ -795,35 +733,10 @@ function renderTop5Songs() {
 
   const heading = document.getElementById("musicHeading");
   if (heading) heading.focus({ preventScroll: true });
-
-  topSongs.forEach(song => {
-    const player = document.getElementById(`songPlayer-${song.rank}`);
-    const disc = document.getElementById(`vinylDisc-${song.rank}`);
-    if (!player) return;
-
-    player.addEventListener("play", () => {
-      topSongs.forEach(other => {
-        if (other.rank !== song.rank) {
-          const otherPlayer = document.getElementById(`songPlayer-${other.rank}`);
-          const otherDisc = document.getElementById(`vinylDisc-${other.rank}`);
-          if (otherPlayer && !otherPlayer.paused) otherPlayer.pause();
-          if (otherDisc) otherDisc.classList.remove("spinning");
-        }
-      });
-      if (disc) disc.classList.add("spinning");
-    });
-
-    player.addEventListener("pause", () => {
-      if (disc) disc.classList.remove("spinning");
-    });
-    player.addEventListener("ended", () => {
-      if (disc) disc.classList.remove("spinning");
-    });
-  });
 }
 
 // ==========================================
-// SUASANA OTOMATIS SESUAI JAM (TANPA TAMPILAN JAM)
+// SUASANA OTOMATIS SESUAI JAM
 // ==========================================
 function getCurrentMinutesOfDay() {
   const now = new Date();
@@ -934,7 +847,7 @@ function setupHiDPICanvas(canvas, logicalW, logicalH) {
 }
 
 // ==========================================
-// 3. HALAMAN BUNGA "a little garden for you"
+// 3. HALAMAN BUNGA
 // ==========================================
 function renderLoveMeFlowerPage() {
   featureContent.innerHTML = `
@@ -1495,7 +1408,7 @@ function startSmoothDaisyLoveMeNot() {
 }
 
 // ==========================================
-// 4. 100 REASONS + DAFTAR YANG DI-SAVE (IN-PLACE UPDATE)
+// 4. 100 REASONS + DAFTAR YANG DI-SAVE
 // ==========================================
 function renderSavedReasonsListHTML() {
   const savedArr = Array.from(lovedReasons).sort((a, b) => a - b);
@@ -1615,7 +1528,7 @@ function renderReason(animate = true) {
 }
 
 // ==========================================
-// 3-STAGE LOVE QUEST + BEST GIRLFRIEND AWARD
+// 3-STAGE LOVE QUEST (LOCKED UNTIL BEAT + NO AWARD UNTIL LV.3 DONE)
 // ==========================================
 function injectQuestStyles() {
   const existing = document.getElementById("loveQuestStyles");
@@ -1651,6 +1564,10 @@ function injectQuestStyles() {
       background: #3a6635;
       border-color: #2d5229;
       color: #ffffff;
+    }
+    .stage-pill-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
     .sfx-toggle-btn {
       background: #eef8ec;
@@ -2040,16 +1957,19 @@ function renderGameHub(stage) {
   clearRunningTimers();
   injectQuestStyles();
 
+  // Cegah loncat ke stage yang belum kebuka atau ke Award sebelum Level 3 beres
+  const safeStage = stage <= unlockedStage && (stage <= 3 || unlockedStage >= 4) ? stage : 1;
+
   featureContent.innerHTML = `
     <p class="eyebrow" style="display:table; margin: 0 auto 8px;">3 STAGE LOVE CHALLENGE</p>
     <h1 class="feature-title" id="gameHeading" tabindex="-1">Mini Games</h1>
-    <p class="feature-subtitle">Seleseiin 3 game di bawah ini, sayang!</p>
+    <p class="feature-subtitle">Seleseiin 3 game berurutan dari Level 1 ya, sayang!</p>
     <div class="quest-top-bar">
       <div class="stage-pills">
-        <button type="button" class="stage-pill-btn ${stage === 1 ? "active" : ""}" data-stage="1">1. Shooter</button>
-        <button type="button" class="stage-pill-btn ${stage === 2 ? "active" : ""}" data-stage="2">2. Words</button>
-        <button type="button" class="stage-pill-btn ${stage === 3 ? "active" : ""}" data-stage="3">3. Maze</button>
-        ${unlockedStage >= 4 ? `<button type="button" class="stage-pill-btn ${stage === 4 ? "active" : ""}" data-stage="4">🏆 Award</button>` : ""}
+        <button type="button" class="stage-pill-btn ${safeStage === 1 ? "active" : ""}" data-stage="1">1. Shooter</button>
+        <button type="button" class="stage-pill-btn ${safeStage === 2 ? "active" : ""}" data-stage="2" ${unlockedStage < 2 ? "disabled" : ""}>${unlockedStage < 2 ? "🔒 2. Words" : "2. Words"}</button>
+        <button type="button" class="stage-pill-btn ${safeStage === 3 ? "active" : ""}" data-stage="3" ${unlockedStage < 3 ? "disabled" : ""}>${unlockedStage < 3 ? "🔒 3. Maze" : "3. Maze"}</button>
+        ${unlockedStage >= 4 ? `<button type="button" class="stage-pill-btn ${safeStage === 4 ? "active" : ""}" data-stage="4">🏆 Award</button>` : ""}
       </div>
       <button type="button" class="sfx-toggle-btn ${sfxEnabled ? "" : "muted"}" id="sfxToggleBtn">
         ${sfxEnabled ? "🔊 SFX ON" : "🔇 SFX OFF"}
@@ -2061,7 +1981,7 @@ function renderGameHub(stage) {
   const heading = document.getElementById("gameHeading");
   if (heading) heading.focus({ preventScroll: true });
 
-  featureContent.querySelectorAll(".stage-pill-btn").forEach(btn => {
+  featureContent.querySelectorAll(".stage-pill-btn:not(:disabled)").forEach(btn => {
     btn.onclick = () => {
       SFX.selectTick();
       renderGameHub(Number(btn.dataset.stage));
@@ -2071,12 +1991,12 @@ function renderGameHub(stage) {
   document.getElementById("sfxToggleBtn").onclick = () => {
     sfxEnabled = !sfxEnabled;
     if (sfxEnabled) SFX.selectTick();
-    renderGameHub(stage);
+    renderGameHub(safeStage);
   };
 
-  if (stage === 1) initLevel1Shooter();
-  else if (stage === 2) initLevel2WordSearch();
-  else if (stage === 3) initLevel3Maze();
+  if (safeStage === 1) initLevel1Shooter();
+  else if (safeStage === 2) initLevel2WordSearch();
+  else if (safeStage === 3) initLevel3Maze();
   else renderFinalAward();
 }
 
@@ -2280,7 +2200,7 @@ function initLevel1Shooter() {
 }
 
 // ------------------------------------------
-// LEVEL 2: LOVE WORDS FOUND — SERET KATA
+// LEVEL 2: LOVE WORDS FOUND
 // ------------------------------------------
 const WORD_SEARCH_SETS = [
   {
@@ -2495,7 +2415,7 @@ function initLevel2WordSearch(forcedSetIdx = null) {
 }
 
 // ------------------------------------------
-// LEVEL 3: AEL ALWAYS FINDS HER WAY BACK TO NALY
+// LEVEL 3: MAZE
 // ------------------------------------------
 function initLevel3Maze() {
   const container = document.getElementById("gameContainer");
